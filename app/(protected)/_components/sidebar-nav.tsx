@@ -1,0 +1,120 @@
+"use client"
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAdminMode } from "@/components/providers/admin-mode-provider";
+import { useState, useEffect } from "react";
+import { 
+  LayoutDashboard, 
+  Layers, 
+  Box, 
+  BrainCircuit, 
+  BarChart3, 
+  FileText, 
+  Tag,
+  Users,
+  ShieldAlert,
+  Settings,
+  Database,
+  Lock,
+  ChevronDown,
+  ChevronRight,
+  FolderOpen
+} from "lucide-react";
+
+export function NavItem({ icon, label, href = "#", active = false, isSubItem = false }: { icon: React.ReactNode, label: string, href?: string, active?: boolean, isSubItem?: boolean }) {
+  return (
+    <Link 
+      href={href} 
+      className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+        active 
+          ? "bg-primary/10 text-primary" 
+          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+      } ${isSubItem ? "pl-9 py-1.5 text-xs" : ""}`}
+    >
+      {icon}
+      {label}
+    </Link>
+  );
+}
+
+export function NavGroup({ 
+  icon, 
+  label, 
+  active = false, 
+  children,
+  initialOpen = false
+}: { 
+  icon: React.ReactNode, 
+  label: string, 
+  active?: boolean,
+  children: React.ReactNode,
+  initialOpen?: boolean
+}) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
+
+  return (
+    <div className="space-y-1">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+          active 
+            ? "text-primary bg-primary/5" 
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          {icon}
+          {label}
+        </div>
+        {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+      </button>
+      {isOpen && (
+        <div className="space-y-1">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function SidebarNav() {
+  const pathname = usePathname();
+  const { isAdminMode } = useAdminMode();
+  
+  // Determinar se o grupo Catálogos deve estar aberto
+  const isCatalogActive = pathname.startsWith("/acronym") || pathname.startsWith("/applications") || pathname.startsWith("/apis") || pathname.startsWith("/modelos-ia");
+
+  if (isAdminMode) {
+    return (
+      <nav className="space-y-1 px-3">
+        <NavItem icon={<ShieldAlert size={20} />} label="Painel Admin" href="/admin" active={pathname === "/admin"} />
+        <NavItem icon={<Users size={20} />} label="Usuários" href="/admin/users" active={pathname === "/admin/users"} />
+        <NavItem icon={<Lock size={20} />} label="Permissões" href="/admin/permissions" active={pathname === "/admin/permissions"} />
+        <NavItem icon={<Database size={20} />} label="Logs do Sistema" href="/admin/logs" active={pathname === "/admin/logs"} />
+        <NavItem icon={<Settings size={20} />} label="Configurações Globais" href="/admin/settings" active={pathname === "/admin/settings"} />
+      </nav>
+    );
+  }
+
+  return (
+    <nav className="space-y-1 px-3">
+      <NavItem icon={<LayoutDashboard size={20} />} label="Dashboard" href="/dashboard" active={pathname === "/dashboard"} />
+      
+      <NavGroup 
+        icon={<FolderOpen size={20} />} 
+        label="Catálogos" 
+        active={isCatalogActive}
+        initialOpen={isCatalogActive}
+      >
+        <NavItem icon={<Tag size={16} />} label="Siglas" href="/acronym" active={pathname.startsWith("/siglas")} isSubItem />
+        <NavItem icon={<Box size={16} />} label="Aplicações" href="/applications" active={pathname.startsWith("/applications")} isSubItem />
+        <NavItem icon={<Layers size={16} />} label="Catálogo de APIs" isSubItem />
+        <NavItem icon={<BrainCircuit size={16} />} label="Modelos de IA" isSubItem />
+      </NavGroup>
+
+      <NavItem icon={<BarChart3 size={20} />} label="Observabilidade" />
+      <NavItem icon={<FileText size={20} />} label="Documentação" />
+    </nav>
+  );
+}

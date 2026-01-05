@@ -1,0 +1,1250 @@
+Iniciando geração de massa de dados para siglas...
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S001: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S002: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S003: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S004: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S005: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S006: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S007: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S008: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S009: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S010: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S011: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S012: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S013: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S014: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S015: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S016: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S017: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S018: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S019: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S020: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S021: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S022: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S023: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S024: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S025: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S026: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S027: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S028: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S029: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S030: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S031: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S032: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S033: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S034: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S035: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S036: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S037: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S038: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S039: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S040: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S041: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S042: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S043: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S044: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S045: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S046: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S047: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S048: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S049: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S050: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S051: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+prisma:error
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+Erro ao criar sigla S052: PrismaClientKnownRequestError:
+Invalid `prisma.acronym.upsert()` invocation in
+/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:28
+  74 for (let i = 1; i <= 52; i++) {
+  75   const data = generateRandomAcronym(i)
+  76   try {
+→ 77     await prisma.acronym.upsert(
+    at qr.handleRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:228:13)
+    at qr.handleAndLogRequestError (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:174:12)
+    at qr.request (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/RequestHandler.ts:143:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (/Users/fandrade/WebstormProjects/base-app/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:805:24)
+    at async main (/Users/fandrade/WebstormProjects/base-app/prisma/seed-acronyms.ts:77:7) {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Acronym' },
+  clientVersion: '7.2.0'
+}
+Massa de dados gerada com sucesso!

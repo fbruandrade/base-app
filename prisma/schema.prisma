@@ -1,0 +1,380 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               String      @id
+  name             String
+  email            String      @unique
+  emailVerified    Boolean
+  image            String?
+  createdAt        DateTime
+  updatedAt        DateTime
+  role             String?
+  banned           Boolean?
+  banReason        String?
+  banExpires       DateTime?
+  twoFactorEnabled Boolean?
+  dashboardConfig  Json?
+  accounts         Account[]
+  sessions         Session[]
+  twofactors       TwoFactor[]
+
+  @@map("user")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime
+  token          String   @unique
+  createdAt      DateTime
+  updatedAt      DateTime
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  impersonatedBy String?
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model TwoFactor {
+  id          String @id
+  secret      String
+  backupCodes String
+  userId      String
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([secret])
+  @@index([userId])
+  @@map("twoFactor")
+}
+
+model Acronym {
+  id                 String                     @id @default(cuid())
+  code               String                     @unique
+  name               String
+  description        String?
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  categorization     String?
+  company            String?
+  family             String?
+  functionalities    String?
+  identifier         String?
+  impact             String?
+  implementationDate DateTime?
+  inclusionDate      DateTime?                  @default(now())
+  organization       String?
+  origin             String?
+  platform           String?
+  status             String?
+  type               String?
+  projectTeam        ProjectTeamMember[]
+  sustainabilityTeam SustainabilityTeamMember[]
+  applications       Application[]
+
+  @@map("acronym")
+}
+
+model Application {
+  id             String   @id @default(cuid())
+  name           String
+  description    String?
+  acronymId      String
+  acronym        Acronym  @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  businessDomain String?
+  boundedContext String?
+  type           String?
+  criticality    String?
+  status         String?  @default("Ativo")
+  currentVersion String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  environments  ApplicationEnvironment[]
+  ownership     ApplicationOwnership?
+  architecture  ApplicationArchitecture?
+  diagrams      ArchitectureDiagram[]
+  dependencies  ApplicationDependency[]
+  infra         ApplicationInfra?
+  security      ApplicationSecurity?
+  compliance    ApplicationCompliance[]
+  apis          Api[]
+  integrations  EventIntegration[]
+  cicd          ApplicationCicd?
+  observability ApplicationObservability?
+  incidents     Incident[]
+  docs          ApplicationDocs[]
+  metrics       ApplicationMetrics?
+
+  @@map("application")
+}
+
+model Environment {
+  id           String                   @id @default(cuid())
+  name         String                   @unique // Dev, QA, Homolog, Prod
+  applications ApplicationEnvironment[]
+
+  @@map("environment")
+}
+
+model ApplicationEnvironment {
+  id              String      @id @default(cuid())
+  applicationId   String
+  environmentId   String
+  deployedVersion String?
+  lastDeployAt    DateTime?
+  application     Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  environment     Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+
+  @@map("application_environment")
+}
+
+model Team {
+  id             String                 @id @default(cuid())
+  name           String
+  contactChannel String?
+  onCallInfo     String?
+  ownerships     ApplicationOwnership[]
+
+  @@map("team")
+}
+
+model ApplicationOwnership {
+  id            String      @id @default(cuid())
+  applicationId String      @unique
+  teamId        String
+  techLead      String?
+  productOwner  String?
+  sla           String?
+  slo           String?
+  sli           String?
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  team          Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@map("application_ownership")
+}
+
+model ApplicationArchitecture {
+  id               String      @id @default(cuid())
+  applicationId    String      @unique
+  architectureType String? // Monólito, Microserviço, etc.
+  runtime          String?
+  language         String?
+  framework        String?
+  stack            String?
+  application      Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_architecture")
+}
+
+model ArchitectureDiagram {
+  id            String      @id @default(cuid())
+  applicationId String
+  type          String? // C4, Infra, Context
+  url           String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("architecture_diagram")
+}
+
+model ApplicationDependency {
+  id             String      @id @default(cuid())
+  applicationId  String
+  dependencyType String? // INTERNAL | EXTERNAL
+  name           String
+  description    String?
+  application    Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_dependency")
+}
+
+model ApplicationInfra {
+  id              String      @id @default(cuid())
+  applicationId   String      @unique
+  platform        String?
+  cloudProvider   String?
+  region          String?
+  cluster         String?
+  namespace       String?
+  cpuRequest      String?
+  cpuLimit        String?
+  memoryRequest   String?
+  memoryLimit     String?
+  autoscalingType String?
+  costEstimate    String?
+  rpo             String?
+  rto             String?
+  application     Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_infra")
+}
+
+model ApplicationSecurity {
+  id                 String      @id @default(cuid())
+  applicationId      String      @unique
+  dataClassification String?
+  authenticationType String?
+  authorizationType  String?
+  identityProvider   String?
+  lastSecurityReview DateTime?
+  application        Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_security")
+}
+
+model ApplicationCompliance {
+  id            String      @id @default(cuid())
+  applicationId String
+  standard      String // LGPD, ISO, SOC2
+  status        String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_compliance")
+}
+
+model Api {
+  id            String      @id @default(cuid())
+  applicationId String
+  type          String? // REST, GraphQL, Event
+  contractUrl   String?
+  version       String?
+  rateLimit     String?
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("api")
+}
+
+model EventIntegration {
+  id            String      @id @default(cuid())
+  applicationId String
+  broker        String? // Kafka, SNS, EventBridge
+  topic         String?
+  direction     String? // PUBLISH | CONSUME
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("event_integration")
+}
+
+model ApplicationCicd {
+  id             String      @id @default(cuid())
+  applicationId  String      @unique
+  repoUrl        String?
+  pipelineUrl    String?
+  deployStrategy String?
+  testTypes      String?
+  coverage       String?
+  qualityGate    String?
+  featureFlags   String?
+  application    Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_cicd")
+}
+
+model ApplicationObservability {
+  id            String      @id @default(cuid())
+  applicationId String      @unique
+  logsUrl       String?
+  metricsUrl    String?
+  tracingUrl    String?
+  dashboardUrl  String?
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_observability")
+}
+
+model Incident {
+  id            String      @id @default(cuid())
+  applicationId String
+  severity      String
+  occurredAt    DateTime
+  resolvedAt    DateTime?
+  rootCause     String?
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("incident")
+}
+
+model ApplicationDocs {
+  id            String      @id @default(cuid())
+  applicationId String
+  type          String? // README, Wiki, Runbook
+  url           String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_docs")
+}
+
+model ApplicationMetrics {
+  id                String      @id @default(cuid())
+  applicationId     String      @unique
+  mttr              String?
+  deployFrequency   String?
+  leadTime          String?
+  changeFailureRate String?
+  reliabilityScore  String?
+  devopsMaturity    String?
+  application       Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_metrics")
+}
+
+model SustainabilityTeamMember {
+  id        String  @id @default(cuid())
+  username  String
+  name      String
+  phone     String?
+  acronymId String
+  acronym   Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+
+  @@map("sustainability_team_member")
+}
+
+model ProjectTeamMember {
+  id        String  @id @default(cuid())
+  username  String
+  name      String
+  phone     String?
+  acronymId String
+  acronym   Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+
+  @@map("project_team_member")
+}
