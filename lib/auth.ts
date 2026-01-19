@@ -15,9 +15,10 @@ export const auth = betterAuth({
         enabled: true
     },
     user: {
+        // `better-auth` tipa apenas os campos padrão do usuário.
+        // Mantemos o mapeamento de `role` para uso no app, mas liberamos a tipagem aqui.
         fields: {
-            // @ts-ignore
             role: "role",
-        }
+        } as any
     }
 });

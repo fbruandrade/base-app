@@ -15,6 +15,7 @@ model User {
   createdAt        DateTime
   updatedAt        DateTime
   role             String?
+  authzVersion     Int         @default(0)
   banned           Boolean?
   banReason        String?
   banExpires       DateTime?
@@ -24,7 +25,66 @@ model User {
   sessions         Session[]
   twofactors       TwoFactor[]
 
+  // RBAC / Times
+  acronymMemberships AcronymMembership[]
+  acronymTeamMembers AcronymTeamMember[]
+  globalTeamMembers  GlobalTeamMember[]
+
   @@map("user")
+}
+
+// --- Meta global de versionamento para invalidação de cache de autorização ---
+model AuthzMeta {
+  key       String   @id // ex.: rbac
+  version   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("authz_meta")
+}
+
+// --- RBAC (papéis e permissões globais) ---
+model Role {
+  id          String           @id @default(cuid())
+  key         String           @unique // ex: developer, tech_lead, platform_admin
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+
+  // relacionamentos
+  acronymMemberships AcronymMembership[]
+  acronymTeamMembers AcronymTeamMember[]
+  globalTeamMembers  GlobalTeamMember[]
+  groupMappings      ExternalGroupMapping[]
+
+  @@map("role")
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique // ex: acronym.team.manage
+  name        String
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  roles       RolePermission[]
+
+  @@map("permission")
+}
+
+model RolePermission {
+  id           String     @id @default(cuid())
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@map("role_permission")
 }
 
 model Session {
@@ -109,252 +169,129 @@ model Acronym {
   type               String?
   projectTeam        ProjectTeamMember[]
   sustainabilityTeam SustainabilityTeamMember[]
-  applications       Application[]
+
+  // novo modelo
+  memberships AcronymMembership[]
+  teams       AcronymTeam[]
+
+  groupMappings ExternalGroupMapping[]
 
   @@map("acronym")
 }
 
-model Application {
-  id             String   @id @default(cuid())
-  name           String
-  description    String?
-  acronymId      String
-  acronym        Acronym  @relation(fields: [acronymId], references: [id], onDelete: Cascade)
-  businessDomain String?
-  boundedContext String?
-  type           String?
-  criticality    String?
-  status         String?  @default("Ativo")
-  currentVersion String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+model AcronymMembership {
+  id        String   @id @default(cuid())
+  acronymId String
+  userId    String
+  roleId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  environments  ApplicationEnvironment[]
-  ownership     ApplicationOwnership?
-  architecture  ApplicationArchitecture?
-  diagrams      ArchitectureDiagram[]
-  dependencies  ApplicationDependency[]
-  infra         ApplicationInfra?
-  security      ApplicationSecurity?
-  compliance    ApplicationCompliance[]
-  apis          Api[]
-  integrations  EventIntegration[]
-  cicd          ApplicationCicd?
-  observability ApplicationObservability?
-  incidents     Incident[]
-  docs          ApplicationDocs[]
-  metrics       ApplicationMetrics?
+  acronym Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role    Role    @relation(fields: [roleId], references: [id], onDelete: Restrict)
 
-  @@map("application")
+  @@unique([acronymId, userId])
+  @@index([userId])
+  @@index([acronymId])
+  @@map("acronym_membership")
 }
 
-model Environment {
-  id           String                   @id @default(cuid())
-  name         String                   @unique // Dev, QA, Homolog, Prod
-  applications ApplicationEnvironment[]
+model AcronymTeam {
+  id        String   @id @default(cuid())
+  acronymId String
+  name      String
+  type      String? // ex: delivery, dev, governance (por sigla - futuro)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@map("environment")
+  acronym Acronym             @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  members AcronymTeamMember[]
+
+  @@unique([acronymId, name])
+  @@index([acronymId])
+  @@map("acronym_team")
 }
 
-model ApplicationEnvironment {
-  id              String      @id @default(cuid())
-  applicationId   String
-  environmentId   String
-  deployedVersion String?
-  lastDeployAt    DateTime?
-  application     Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  environment     Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+model AcronymTeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  userId    String
+  roleId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@map("application_environment")
+  team AcronymTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role        @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@unique([teamId, userId])
+  @@index([userId])
+  @@index([teamId])
+  @@map("acronym_team_member")
 }
 
-model Team {
-  id             String                 @id @default(cuid())
-  name           String
-  contactChannel String?
-  onCallInfo     String?
-  ownerships     ApplicationOwnership[]
+// --- Times globais (ex.: governança global) ---
+model GlobalTeam {
+  id        String             @id @default(cuid())
+  slug      String             @unique // ex: governance
+  name      String
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  members   GlobalTeamMember[]
 
-  @@map("team")
+  @@map("global_team")
 }
 
-model ApplicationOwnership {
-  id            String      @id @default(cuid())
-  applicationId String      @unique
-  teamId        String
-  techLead      String?
-  productOwner  String?
-  sla           String?
-  slo           String?
-  sli           String?
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  team          Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+model GlobalTeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  userId    String
+  roleId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@map("application_ownership")
+  team GlobalTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@unique([teamId, userId])
+  @@index([userId])
+  @@index([teamId])
+  @@map("global_team_member")
 }
 
-model ApplicationArchitecture {
-  id               String      @id @default(cuid())
-  applicationId    String      @unique
-  architectureType String? // Monólito, Microserviço, etc.
-  runtime          String?
-  language         String?
-  framework        String?
-  stack            String?
-  application      Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+// --- Mapeamento de grupos externos (SSO/IdP) ---
+model ExternalGroup {
+  id         String                 @id @default(cuid())
+  provider   String // ex: entra_id, okta
+  externalId String // id único do grupo no provedor
+  name       String?
+  createdAt  DateTime               @default(now())
+  updatedAt  DateTime               @updatedAt
+  mappings   ExternalGroupMapping[]
 
-  @@map("application_architecture")
+  @@unique([provider, externalId])
+  @@map("external_group")
 }
 
-model ArchitectureDiagram {
-  id            String      @id @default(cuid())
-  applicationId String
-  type          String? // C4, Infra, Context
-  url           String
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+model ExternalGroupMapping {
+  id        String   @id @default(cuid())
+  groupId   String
+  roleId    String
+  acronymId String? // nulo = aplica globalmente; preenchido = aplica somente na sigla
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@map("architecture_diagram")
-}
+  group   ExternalGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  role    Role          @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  acronym Acronym?      @relation(fields: [acronymId], references: [id], onDelete: Cascade)
 
-model ApplicationDependency {
-  id             String      @id @default(cuid())
-  applicationId  String
-  dependencyType String? // INTERNAL | EXTERNAL
-  name           String
-  description    String?
-  application    Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_dependency")
-}
-
-model ApplicationInfra {
-  id              String      @id @default(cuid())
-  applicationId   String      @unique
-  platform        String?
-  cloudProvider   String?
-  region          String?
-  cluster         String?
-  namespace       String?
-  cpuRequest      String?
-  cpuLimit        String?
-  memoryRequest   String?
-  memoryLimit     String?
-  autoscalingType String?
-  costEstimate    String?
-  rpo             String?
-  rto             String?
-  application     Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_infra")
-}
-
-model ApplicationSecurity {
-  id                 String      @id @default(cuid())
-  applicationId      String      @unique
-  dataClassification String?
-  authenticationType String?
-  authorizationType  String?
-  identityProvider   String?
-  lastSecurityReview DateTime?
-  application        Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_security")
-}
-
-model ApplicationCompliance {
-  id            String      @id @default(cuid())
-  applicationId String
-  standard      String // LGPD, ISO, SOC2
-  status        String
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_compliance")
-}
-
-model Api {
-  id            String      @id @default(cuid())
-  applicationId String
-  type          String? // REST, GraphQL, Event
-  contractUrl   String?
-  version       String?
-  rateLimit     String?
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("api")
-}
-
-model EventIntegration {
-  id            String      @id @default(cuid())
-  applicationId String
-  broker        String? // Kafka, SNS, EventBridge
-  topic         String?
-  direction     String? // PUBLISH | CONSUME
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("event_integration")
-}
-
-model ApplicationCicd {
-  id             String      @id @default(cuid())
-  applicationId  String      @unique
-  repoUrl        String?
-  pipelineUrl    String?
-  deployStrategy String?
-  testTypes      String?
-  coverage       String?
-  qualityGate    String?
-  featureFlags   String?
-  application    Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_cicd")
-}
-
-model ApplicationObservability {
-  id            String      @id @default(cuid())
-  applicationId String      @unique
-  logsUrl       String?
-  metricsUrl    String?
-  tracingUrl    String?
-  dashboardUrl  String?
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_observability")
-}
-
-model Incident {
-  id            String      @id @default(cuid())
-  applicationId String
-  severity      String
-  occurredAt    DateTime
-  resolvedAt    DateTime?
-  rootCause     String?
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("incident")
-}
-
-model ApplicationDocs {
-  id            String      @id @default(cuid())
-  applicationId String
-  type          String? // README, Wiki, Runbook
-  url           String
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_docs")
-}
-
-model ApplicationMetrics {
-  id                String      @id @default(cuid())
-  applicationId     String      @unique
-  mttr              String?
-  deployFrequency   String?
-  leadTime          String?
-  changeFailureRate String?
-  reliabilityScore  String?
-  devopsMaturity    String?
-  application       Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@map("application_metrics")
+  @@index([groupId])
+  @@index([roleId])
+  @@index([acronymId])
+  @@unique([groupId, roleId, acronymId])
+  @@map("external_group_mapping")
 }
 
 model SustainabilityTeamMember {

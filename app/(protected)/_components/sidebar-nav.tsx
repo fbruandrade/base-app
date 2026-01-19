@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAdminMode } from "@/components/providers/admin-mode-provider";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { 
   LayoutDashboard, 
   Layers, 
@@ -17,19 +17,36 @@ import {
   Settings,
   Database,
   Lock,
+  Plus,
   ChevronDown,
   ChevronRight,
   FolderOpen
 } from "lucide-react";
 
-export function NavItem({ icon, label, href = "#", active = false, isSubItem = false }: { icon: React.ReactNode, label: string, href?: string, active?: boolean, isSubItem?: boolean }) {
+export function NavItem({
+  icon,
+  label,
+  href = "#",
+  active = false,
+  isSubItem = false,
+  variant = "default",
+}: {
+  icon: React.ReactNode,
+  label: string,
+  href?: string,
+  active?: boolean,
+  isSubItem?: boolean,
+  variant?: "default" | "primary",
+}) {
   return (
     <Link 
       href={href} 
       className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-        active 
-          ? "bg-primary/10 text-primary" 
-          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+        variant === "primary"
+          ? `bg-primary text-primary-foreground hover:bg-primary/90 ${active ? "bg-primary/90" : ""}`
+          : active
+            ? "bg-primary/10 text-primary"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
       } ${isSubItem ? "pl-9 py-1.5 text-xs" : ""}`}
     >
       {icon}
@@ -80,12 +97,15 @@ export function NavGroup({
 
 export function SidebarNav() {
   const pathname = usePathname();
-  const { isAdminMode } = useAdminMode();
+  const { isAdminMode, isImpersonated } = useAdminMode();
   
   // Determinar se o grupo Catálogos deve estar aberto
-  const isCatalogActive = pathname.startsWith("/acronym") || pathname.startsWith("/applications") || pathname.startsWith("/apis") || pathname.startsWith("/modelos-ia");
+  const isCatalogActive = pathname.startsWith("/acronym") || pathname.startsWith("/apis") || pathname.startsWith("/modelos-ia");
 
-  if (isAdminMode) {
+  // Em rotas administrativas, sempre exibir o menu admin (exceto durante impersonation).
+  const shouldShowAdminMenu = !isImpersonated && (isAdminMode || pathname.startsWith("/admin"));
+
+  if (shouldShowAdminMenu) {
     return (
       <nav className="space-y-1 px-3">
         <NavItem icon={<ShieldAlert size={20} />} label="Painel Admin" href="/admin" active={pathname === "/admin"} />
@@ -100,6 +120,7 @@ export function SidebarNav() {
   return (
     <nav className="space-y-1 px-3">
       <NavItem icon={<LayoutDashboard size={20} />} label="Dashboard" href="/dashboard" active={pathname === "/dashboard"} />
+      <NavItem icon={<Plus size={20} />} label="Criar Recurso" href="/dashboard?create=1" variant="primary" />
       
       <NavGroup 
         icon={<FolderOpen size={20} />} 
@@ -107,8 +128,7 @@ export function SidebarNav() {
         active={isCatalogActive}
         initialOpen={isCatalogActive}
       >
-        <NavItem icon={<Tag size={16} />} label="Siglas" href="/acronym" active={pathname.startsWith("/siglas")} isSubItem />
-        <NavItem icon={<Box size={16} />} label="Aplicações" href="/applications" active={pathname.startsWith("/applications")} isSubItem />
+        <NavItem icon={<Tag size={16} />} label="Siglas" href="/acronym" active={pathname.startsWith("/acronym")} isSubItem />
         <NavItem icon={<Layers size={16} />} label="Catálogo de APIs" isSubItem />
         <NavItem icon={<BrainCircuit size={16} />} label="Modelos de IA" isSubItem />
       </NavGroup>

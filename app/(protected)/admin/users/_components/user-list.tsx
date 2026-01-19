@@ -179,8 +179,8 @@ export function UserList() {
 
   const handleImpersonate = async (userId: string) => {
     try {
-      // @ts-ignore
-      await authClient.admin.impersonateUser({
+      const client = authClient as any
+      await client.admin.impersonateUser({
         userId
       })
       toast.success("Personificação iniciada")

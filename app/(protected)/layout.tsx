@@ -17,8 +17,12 @@ export default async function DashboardLayout({
     headers: await headers(),
   });
 
+  const isImpersonated =
+    !!(session as any)?.session?.impersonatedBy ||
+    !!(session as any)?.session?.metadata?.impersonatedBy;
+
   return (
-    <AdminModeProvider>
+    <AdminModeProvider isImpersonated={isImpersonated}>
       <div className="flex min-h-screen bg-background text-foreground font-sans">
         {/* Sidebar */}
         <aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r border-border bg-sidebar flex flex-col justify-between py-6">

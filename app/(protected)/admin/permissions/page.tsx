@@ -1,13 +1,28 @@
+import { ShieldAlert } from "lucide-react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { RbacManager } from "./_components/rbac-manager"
+import { Toaster } from "@/components/ui/sonner"
+
 export default function AdminPermissionsPage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Permissões</h1>
-        <p className="text-muted-foreground">Configuração de papéis (roles) e permissões granulares.</p>
+    <div className="flex flex-col gap-6 p-6">
+      <div className="flex items-center gap-2">
+        <ShieldAlert className="h-6 w-6 text-primary" />
+        <h1 className="text-2xl font-bold tracking-tight">Permissões & RBAC</h1>
       </div>
-      <div className="border-2 border-dashed rounded-lg h-96 flex items-center justify-center text-muted-foreground">
-        Módulo de permissões em desenvolvimento.
-      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Configuração</CardTitle>
+          <CardDescription>
+            Gerencie papéis (roles), permissões e mapeamentos de grupos externos (SSO).
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RbacManager />
+        </CardContent>
+      </Card>
+      <Toaster />
     </div>
   )
 }

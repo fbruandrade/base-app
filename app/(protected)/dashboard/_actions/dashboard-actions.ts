@@ -42,10 +42,8 @@ export async function getUserAcronyms() {
 
   if (!session?.user) return [];
 
-  // Buscar siglas onde o usuário está na equipe de sustentação ou de projeto
-  // O usuário é identificado pelo nome ou email na tabela de membros (simplificação baseada no schema)
-  // No schema real, deveríamos ter uma relação direta por ID de usuário se disponível
-  
+  // Novo modelo: memberships reais por sigla.
+  // Mantemos fallback para as equipes legadas enquanto a migração não estiver completa.
   const userEmail = session.user.email;
   const userName = session.user.name;
 
@@ -53,33 +51,46 @@ export async function getUserAcronyms() {
     where: {
       OR: [
         {
+          memberships: {
+            some: {
+              userId: session.user.id,
+            },
+          },
+        },
+        {
           sustainabilityTeam: {
             some: {
-              OR: [
-                { username: userEmail },
-                { name: userName }
-              ]
-            }
-          }
+              OR: [{ username: userEmail }, { name: userName }],
+            },
+          },
         },
         {
           projectTeam: {
             some: {
-              OR: [
-                { username: userEmail },
-                { name: userName }
-              ]
-            }
-          }
-        }
-      ]
+              OR: [{ username: userEmail }, { name: userName }],
+            },
+          },
+        },
+      ],
     },
     include: {
       sustainabilityTeam: true,
       projectTeam: true,
+      memberships: {
+        where: { userId: session.user.id },
+        include: { role: true },
+      },
+      teams: {
+        include: {
+          members: {
+            where: { userId: session.user.id },
+            include: { role: true },
+          },
+        },
+      },
     },
     orderBy: {
-      code: 'asc'
-    }
+      code: "asc",
+    },
   });
 }

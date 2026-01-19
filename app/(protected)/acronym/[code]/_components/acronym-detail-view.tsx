@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -8,8 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { ArrowLeft, Pencil, Trash2, Plus, Loader2, X, Check, Info, Box } from "lucide-react"
+import { ArrowLeft, Pencil, Trash2, Loader2, X, Check, Info } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { 
@@ -19,151 +18,18 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select"
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogFooter, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger 
-} from "@/components/ui/dialog"
-import { updateAcronym, AcronymUpdateData, createApplication } from "../../_actions/acronym-actions"
+import { updateAcronym, AcronymUpdateData } from "../../_actions/acronym-actions"
+import { listRoles } from "@/app/(protected)/acronym/_actions/team-actions"
+import { getMyAcronymMembership, updateMyAcronymMembershipRole } from "@/app/(protected)/acronym/_actions/membership-actions"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
+import { AcronymTeamsManager } from "./acronym-teams-manager"
+import { useAuthz } from "@/hooks/use-authz"
 
 interface TeamMember {
   username: string
   name: string
   phone?: string | null
-}
-
-interface Application {
-  id: string
-  name: string
-  description: string | null
-  acronymId: string
-  businessDomain: string | null
-  boundedContext: string | null
-  type: string | null
-  criticality: string | null
-  status: string | null
-  currentVersion: string | null
-  createdAt: Date
-
-  environments?: {
-    id: string;
-    deployedVersion: string | null;
-    lastDeployAt: Date | null;
-    environment: {
-      name: string;
-    };
-  }[];
-
-  ownership?: {
-    techLead: string | null;
-    productOwner: string | null;
-    sla: string | null;
-    slo: string | null;
-    sli: string | null;
-    team: {
-      name: string;
-      contactChannel: string | null;
-      onCallInfo: string | null;
-    };
-  } | null;
-
-  architecture?: {
-    architectureType: string | null;
-    runtime: string | null;
-    language: string | null;
-    framework: string | null;
-    stack: string | null;
-  } | null;
-
-  diagrams?: {
-    type: string | null;
-    url: string;
-  }[];
-
-  dependencies?: {
-    dependencyType: string | null;
-    name: string;
-    description: string | null;
-  }[];
-
-  infra?: {
-    platform: string | null;
-    cloudProvider: string | null;
-    region: string | null;
-    cluster: string | null;
-    namespace: string | null;
-    cpuRequest: string | null;
-    cpuLimit: string | null;
-    memoryRequest: string | null;
-    memoryLimit: string | null;
-    autoscalingType: string | null;
-    costEstimate: string | null;
-    rpo: string | null;
-    rto: string | null;
-  } | null;
-
-  security?: {
-    dataClassification: string | null;
-    authenticationType: string | null;
-    authorizationType: string | null;
-    identityProvider: string | null;
-    lastSecurityReview: Date | null;
-  } | null;
-
-  compliance?: {
-    standard: string;
-    status: string;
-  }[];
-
-  apis?: {
-    type: string | null;
-    contractUrl: string | null;
-    version: string | null;
-    rateLimit: string | null;
-  }[];
-
-  integrations?: {
-    broker: string | null;
-    topic: string | null;
-    direction: string | null;
-  }[];
-
-  cicd?: {
-    repoUrl: string | null;
-    pipelineUrl: string | null;
-    deployStrategy: string | null;
-    testTypes: string | null;
-    coverage: string | null;
-    qualityGate: string | null;
-    featureFlags: string | null;
-  } | null;
-
-  observability?: {
-    logsUrl: string | null;
-    metricsUrl: string | null;
-    tracingUrl: string | null;
-    dashboardUrl: string | null;
-  } | null;
-
-  docs?: {
-    type: string | null;
-    url: string;
-  }[];
-
-  metrics?: {
-    mttr: string | null;
-    deployFrequency: string | null;
-    leadTime: string | null;
-    changeFailureRate: string | null;
-    reliabilityScore: string | null;
-    devopsMaturity: string | null;
-  } | null;
 }
 
 interface Acronym {
@@ -185,15 +51,25 @@ interface Acronym {
   functionalities: string | null
   sustainabilityTeam: TeamMember[]
   projectTeam: TeamMember[]
-  applications: Application[]
 }
+
+type RoleOption = { id: string; key: string; name: string }
 
 export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }: { acronym: Acronym, isAdmin: boolean, isMember: boolean }) {
   const router = useRouter()
+  const authz = useAuthz(initialAcronym.id)
   const [acronym, setAcronym] = useState<Acronym>(initialAcronym)
-  const [activeSection, setActiveSection] = useState<'info' | 'applications'>('info')
   const [isEditing, setIsEditing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+
+  const canEditAcronym = isAdmin || (!authz.loading && authz.has("acronym.edit"))
+
+  // Admin: permitir editar a própria associação (membership) nesta sigla
+  const [myMembershipLoading, setMyMembershipLoading] = useState(false)
+  const [membershipRoles, setMembershipRoles] = useState<RoleOption[]>([])
+  const [myRoleId, setMyRoleId] = useState<string>("")
+  const [myRoleLabel, setMyRoleLabel] = useState<string>("")
+  const [savingMyMembership, setSavingMyMembership] = useState(false)
   const [formData, setFormData] = useState<Partial<AcronymUpdateData>>({
     code: initialAcronym.code,
     name: initialAcronym.name,
@@ -214,249 +90,63 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
     projectTeam: initialAcronym.projectTeam.map(m => ({ username: m.username, name: m.name, phone: m.phone || undefined })),
   })
 
-  const [isAppModalOpen, setIsAppModalOpen] = useState(false)
-  const [newAppData, setNewAppData] = useState<Record<string, any>>({
-    name: "",
-    description: "",
-    type: "",
-    tower: "",
-    businessDomain: "",
-    criticality: "",
-    version: "",
-    availableEnvs: [],
-    responsibleTeam: "",
-    techLead: "",
-    productOwner: "",
-    teamContact: "",
-    onCallSchedule: "",
-    slaInfo: "",
-    techStack: "",
-    language: "",
-    framework: "",
-    runtime: "",
-    architecture: "",
-    platform: "",
-    namespace: "",
-    cloudProvider: "",
-    scalingType: "",
-    secretsManager: "",
-    costs: "",
-    backupDR: "",
-    dataClassification: "",
-    authentication: "",
-    authorization: "",
-    identityProvider: "",
-    tlsCertificates: "",
-    vulnerabilities: "",
-    compliance: "",
-    apiExposed: "",
-    graphqlSchema: "",
-    eventsPublished: "",
-    eventsConsumed: "",
-    apiRateLimits: "",
-    repository: "",
-    pipeline: "",
-    deployStrategy: "",
-    qualityGate: "",
-    featureFlags: "",
-    logsLink: "",
-    metricsLink: "",
-    tracingLink: "",
-    dashboards: "",
-    runbook: "",
-    readmeLink: "",
-    wikiLink: "",
-    onboardingGuide: "",
-    roadmap: "",
-    strategicDependence: "",
-    knownRisks: "",
-    evolutionPlan: "",
-    retirementPlan: "",
-    devopsMaturity: "",
-  })
+  useEffect(() => {
+    let cancelled = false
 
-  const resetNewAppData = () => {
-    setNewAppData({
-      name: "",
-      description: "",
-      type: "",
-      tower: "",
-      businessDomain: "",
-      criticality: "",
-      version: "",
-      availableEnvs: [],
-      responsibleTeam: "",
-      techLead: "",
-      productOwner: "",
-      teamContact: "",
-      onCallSchedule: "",
-      slaInfo: "",
-      techStack: "",
-      language: "",
-      framework: "",
-      runtime: "",
-      architecture: "",
-      platform: "",
-      namespace: "",
-      cloudProvider: "",
-      scalingType: "",
-      secretsManager: "",
-      costs: "",
-      backupDR: "",
-      dataClassification: "",
-      authentication: "",
-      authorization: "",
-      identityProvider: "",
-      tlsCertificates: "",
-      vulnerabilities: "",
-      compliance: "",
-      apiExposed: "",
-      graphqlSchema: "",
-      eventsPublished: "",
-      eventsConsumed: "",
-      apiRateLimits: "",
-      repository: "",
-      pipeline: "",
-      deployStrategy: "",
-      qualityGate: "",
-      featureFlags: "",
-      logsLink: "",
-      metricsLink: "",
-      tracingLink: "",
-      dashboards: "",
-      runbook: "",
-      readmeLink: "",
-      wikiLink: "",
-      onboardingGuide: "",
-      roadmap: "",
-      strategicDependence: "",
-      knownRisks: "",
-      evolutionPlan: "",
-      retirementPlan: "",
-      devopsMaturity: "",
-    })
-  }
+    async function load() {
+      if (!isAdmin) return
+      setMyMembershipLoading(true)
+      try {
+        const [roles, membership] = await Promise.all([
+          listRoles(),
+          getMyAcronymMembership(initialAcronym.id),
+        ])
 
-  const handleCreateApp = async () => {
-    if (!newAppData.name) {
-      toast.error("O nome da aplicação é obrigatório.")
-      return
+        if (cancelled) return
+
+        const r = roles as any as RoleOption[]
+        setMembershipRoles(r)
+
+        const roleId = (membership as any)?.exists ? (membership as any).roleId : ""
+        const roleLabel = (membership as any)?.exists
+          ? `${(membership as any).roleName} (${(membership as any).roleKey})`
+          : "Sem associação"
+        setMyRoleLabel(roleLabel)
+
+        if (roleId) {
+          setMyRoleId(roleId)
+        } else {
+          const dev = r.find(x => x.key === "developer")
+          if (dev) setMyRoleId(dev.id)
+        }
+      } catch (e: any) {
+        if (!cancelled) toast.error(e?.message || "Falha ao carregar sua associação")
+      } finally {
+        if (!cancelled) setMyMembershipLoading(false)
+      }
     }
 
-    setIsLoading(true)
+    load()
+
+    return () => {
+      cancelled = true
+    }
+  }, [isAdmin, initialAcronym.id])
+
+  const handleSaveMyMembership = async () => {
+    if (!myRoleId) return
+    setSavingMyMembership(true)
     try {
-      // Mapear os dados planos do formulário para a estrutura aninhada esperada pelo novo createApplication
-      const formattedData: any = {
-        name: newAppData.name,
-        description: newAppData.description,
-        acronymId: acronym.id,
-        businessDomain: newAppData.businessDomain,
-        type: newAppData.type,
-        criticality: newAppData.criticality,
-        status: newAppData.status || "Ativo",
-        currentVersion: newAppData.version,
-
-        // Ownership
-        ownership: {
-          teamName: newAppData.responsibleTeam || "Equipe Padrão",
-          techLead: newAppData.techLead,
-          productOwner: newAppData.productOwner,
-          contactChannel: newAppData.teamContact,
-          onCallInfo: newAppData.onCallSchedule,
-          sla: newAppData.slaInfo,
-        },
-
-        // Architecture
-        architecture: {
-          stack: newAppData.techStack,
-          language: newAppData.language,
-          framework: newAppData.framework,
-          runtime: newAppData.runtime,
-          architectureType: newAppData.architecture,
-        },
-
-        // Diagrams
-        ...(newAppData.diagrams && {
-          diagrams: [{ url: newAppData.diagrams, type: "Architecture" }]
-        }),
-
-        // Infra
-        infra: {
-          platform: newAppData.platform,
-          namespace: newAppData.namespace,
-          cloudProvider: newAppData.cloudProvider,
-          autoscalingType: newAppData.scalingType,
-          costEstimate: newAppData.costs,
-          rpo: newAppData.backupDR, // Simplificação
-        },
-
-        // Security
-        security: {
-          dataClassification: newAppData.dataClassification,
-          authenticationType: newAppData.authentication,
-          authorizationType: newAppData.authorization,
-          identityProvider: newAppData.identityProvider,
-          lastSecurityReview: newAppData.lastSecurityReview,
-        },
-
-        // Compliance
-        ...(newAppData.compliance && {
-          compliance: [{ standard: newAppData.compliance, status: "Check" }]
-        }),
-
-        // APIs
-        apis: [{
-          contractUrl: newAppData.apiExposed,
-          type: "REST",
-          rateLimit: newAppData.apiRateLimits
-        }],
-
-        // CI/CD
-        cicd: {
-          repoUrl: newAppData.repository,
-          pipelineUrl: newAppData.pipeline,
-          deployStrategy: newAppData.deployStrategy,
-          qualityGate: newAppData.qualityGate,
-          featureFlags: newAppData.featureFlags,
-        },
-
-        // Observability
-        observability: {
-          logsUrl: newAppData.logsLink,
-          metricsUrl: newAppData.metricsLink,
-          tracingUrl: newAppData.tracingLink,
-          dashboardUrl: newAppData.dashboards,
-        },
-
-        // Docs
-        docs: [
-          ...(newAppData.readmeLink ? [{ url: newAppData.readmeLink, type: "README" }] : []),
-          ...(newAppData.wikiLink ? [{ url: newAppData.wikiLink, type: "Wiki" }] : []),
-          ...(newAppData.onboardingGuide ? [{ url: newAppData.onboardingGuide, type: "Onboarding" }] : []),
-        ],
-
-        // Metrics
-        metrics: {
-          devopsMaturity: newAppData.devopsMaturity,
-          reliabilityScore: newAppData.reliabilityScore?.toString(),
-        },
-
-        // Environments
-        environments: (newAppData.availableEnvs || []).map((envName: string) => ({
-          name: envName
-        }))
-      }
-
-      await createApplication(formattedData)
-      toast.success("Aplicação adicionada com sucesso!")
-      setIsAppModalOpen(false)
-      resetNewAppData()
+      await updateMyAcronymMembershipRole({
+        acronymId: initialAcronym.id,
+        roleId: myRoleId,
+      })
+      toast.success("Associação atualizada")
       router.refresh()
-    } catch (error) {
-      toast.error("Erro ao adicionar aplicação.")
-      console.error(error)
+    } catch (e: any) {
+      toast.error(e?.message || "Falha ao atualizar associação")
     } finally {
-      setIsLoading(false)
+      setSavingMyMembership(false)
     }
   }
 
@@ -575,7 +265,7 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
               {acronym.status || "Sem Status"}
             </Badge>
           )}
-          {isAdmin && activeSection === 'info' && (
+          {canEditAcronym && (
             <div className="flex items-center gap-2">
               {isEditing ? (
                 <>
@@ -610,21 +300,9 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
               </div>
 
               <div className="space-y-2">
-                <Button 
-                  variant={activeSection === 'info' ? "default" : "ghost"} 
-                  className="w-full justify-start gap-2"
-                  onClick={() => setActiveSection('info')}
-                >
+                <Button variant="default" className="w-full justify-start gap-2">
                   <Info size={18} />
                   Informações
-                </Button>
-                <Button 
-                  variant={activeSection === 'applications' ? "default" : "ghost"} 
-                  className="w-full justify-start gap-2"
-                  onClick={() => setActiveSection('applications')}
-                >
-                  <Box size={18} />
-                  Aplicações
                 </Button>
               </div>
             </CardContent>
@@ -633,8 +311,7 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
 
         {/* Conteúdo Principal Direita */}
         <div className="md:col-span-3">
-          {activeSection === 'info' ? (
-            <Card>
+          <Card>
               <CardHeader className="p-0 border-b">
                 <Tabs defaultValue="geral" className="w-full">
                   <div className="px-6 pt-4">
@@ -911,6 +588,52 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
                     </TabsContent>
 
                     <TabsContent value="equipes" className="mt-0 space-y-8">
+                      {isAdmin && (
+                        <Card className="border-primary/20">
+                          <CardHeader>
+                            <CardTitle className="text-base">Minha associação nesta sigla</CardTitle>
+                            <CardDescription>
+                              Como administrador global, você pode ajustar o seu perfil (role) no contexto desta sigla.
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="text-sm text-muted-foreground">
+                              Atual: <span className="font-medium text-foreground">{myRoleLabel}</span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-end">
+                              <div className="space-y-2">
+                                <Label>Perfil na sigla</Label>
+                                <Select value={myRoleId} onValueChange={setMyRoleId}>
+                                  <SelectTrigger disabled={myMembershipLoading || savingMyMembership}>
+                                    <SelectValue placeholder="Selecione um perfil" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {membershipRoles.map((r) => (
+                                      <SelectItem key={r.id} value={r.id}>
+                                        {r.name} ({r.key})
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </div>
+
+                              <Button
+                                type="button"
+                                onClick={handleSaveMyMembership}
+                                disabled={!myRoleId || myMembershipLoading || savingMyMembership}
+                                className="gap-2"
+                              >
+                                {savingMyMembership ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                                Salvar
+                              </Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      <AcronymTeamsManager acronymId={acronym.id} />
+
                       <div className="space-y-4">
                         <div className="flex items-center justify-between border-b pb-2">
                           <h4 className="text-sm font-semibold">Equipe de Sustentação</h4>
@@ -1053,356 +776,6 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
                 </Tabs>
               </CardHeader>
             </Card>
-          ) : (
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <div>
-                  <CardTitle>Aplicações</CardTitle>
-                  <CardDescription>Lista de aplicações vinculadas à sigla {acronym.code}.</CardDescription>
-                </div>
-                {(isAdmin || isMember) && (
-                  <Dialog open={isAppModalOpen} onOpenChange={setIsAppModalOpen}>
-                    <DialogTrigger asChild>
-                      <Button className="gap-2">
-                        <Plus size={16} />
-                        Adicionar Aplicação
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-4xl lg:max-w-5xl xl:max-w-6xl w-[95vw] h-[90vh] flex flex-col p-0">
-                      <DialogHeader className="px-6 py-4 border-b">
-                        <DialogTitle>Nova Aplicação</DialogTitle>
-                        <DialogDescription>
-                          Cadastre uma nova aplicação para a sigla {acronym.code}. Preencha os detalhes técnicos e de governança.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <ScrollArea className="flex-1">
-                        <div className="p-6">
-                          <Tabs defaultValue="basico" className="w-full">
-                            <TabsList className="w-full justify-start mb-6 h-auto p-1 bg-muted/50 overflow-x-auto flex-nowrap">
-                              <TabsTrigger value="basico">1. Básico</TabsTrigger>
-                              <TabsTrigger value="ownership">2. Ownership</TabsTrigger>
-                              <TabsTrigger value="arquitetura">3. Arq/Tec</TabsTrigger>
-                              <TabsTrigger value="infra">4. Infra</TabsTrigger>
-                              <TabsTrigger value="seguranca">5. Seg/Comp</TabsTrigger>
-                              <TabsTrigger value="integracao">6. APIs</TabsTrigger>
-                              <TabsTrigger value="qualidade">7. CI/CD</TabsTrigger>
-                              <TabsTrigger value="obs">8. Obs</TabsTrigger>
-                              <TabsTrigger value="doc">9. Doc</TabsTrigger>
-                              <TabsTrigger value="ciclo">10. Ciclo</TabsTrigger>
-                            </TabsList>
-
-                            <TabsContent value="basico" className="space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label htmlFor="app-name">Nome da Aplicação</Label>
-                                  <Input id="app-name" value={newAppData.name} onChange={(e) => setNewAppData(prev => ({ ...prev, name: e.target.value }))} placeholder="Ex: Portal de Vendas" />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label htmlFor="app-type">Tipo</Label>
-                                  <Select value={newAppData.type} onValueChange={(value) => setNewAppData(prev => ({ ...prev, type: value }))}>
-                                    <SelectTrigger id="app-type"><SelectValue placeholder="Tipo" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="Web">Web</SelectItem>
-                                      <SelectItem value="API">API</SelectItem>
-                                      <SelectItem value="Mobile">Mobile</SelectItem>
-                                      <SelectItem value="Batch">Batch</SelectItem>
-                                      <SelectItem value="Worker">Worker</SelectItem>
-                                      <SelectItem value="Library">Library</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label htmlFor="app-tower">Torre Associada</Label>
-                                  <Input id="app-tower" value={newAppData.tower || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, tower: e.target.value }))} placeholder="Ex: Canais Digitais" />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label htmlFor="app-domain">Domínio de Negócio</Label>
-                                  <Input id="app-domain" value={newAppData.businessDomain || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, businessDomain: e.target.value }))} placeholder="Ex: Account Management" />
-                                </div>
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label htmlFor="app-crit">Criticidade</Label>
-                                  <Select value={newAppData.criticality || ""} onValueChange={(value) => setNewAppData(prev => ({ ...prev, criticality: value }))}>
-                                    <SelectTrigger id="app-crit"><SelectValue placeholder="Criticidade" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="Baixa">Baixa</SelectItem>
-                                      <SelectItem value="Média">Média</SelectItem>
-                                      <SelectItem value="Alta">Alta</SelectItem>
-                                      <SelectItem value="Missão Crítica">Missão Crítica</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                                <div className="space-y-2">
-                                  <Label htmlFor="app-status">Status</Label>
-                                  <Select value={newAppData.status || "Ativo"} onValueChange={(value) => setNewAppData(prev => ({ ...prev, status: value }))}>
-                                    <SelectTrigger id="app-status"><SelectValue placeholder="Status" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="Em desenvolvimento">Em desenvolvimento</SelectItem>
-                                      <SelectItem value="Produção">Produção</SelectItem>
-                                      <SelectItem value="Descontinuada">Descontinuada</SelectItem>
-                                      <SelectItem value="Ativo">Ativo</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                              </div>
-                              <div className="space-y-2">
-                                <Label htmlFor="app-desc">Descrição Funcional</Label>
-                                <Textarea id="app-desc" value={newAppData.description || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, description: e.target.value }))} placeholder="Breve descrição da aplicação" />
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="ownership" className="space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Time Responsável</Label>
-                                  <Input value={newAppData.responsibleTeam || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, responsibleTeam: e.target.value }))} />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Tech Lead</Label>
-                                  <Input value={newAppData.techLead || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, techLead: e.target.value }))} />
-                                </div>
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Product Owner</Label>
-                                  <Input value={newAppData.productOwner || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, productOwner: e.target.value }))} />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Contato do Time</Label>
-                                  <Input value={newAppData.teamContact || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, teamContact: e.target.value }))} placeholder="Slack, Teams, e-mail" />
-                                </div>
-                              </div>
-                              <div className="space-y-2">
-                                <Label>SLA / SLO / SLI</Label>
-                                <Input value={newAppData.slaInfo || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, slaInfo: e.target.value }))} />
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="arquitetura" className="space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Linguagem</Label>
-                                  <Input value={newAppData.language || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, language: e.target.value }))} />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Framework</Label>
-                                  <Input value={newAppData.framework || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, framework: e.target.value }))} />
-                                </div>
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Arquitetura</Label>
-                                  <Select value={newAppData.architecture || ""} onValueChange={(value) => setNewAppData(prev => ({ ...prev, architecture: value }))}>
-                                    <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="Monólito">Monólito</SelectItem>
-                                      <SelectItem value="Microserviço">Microserviço</SelectItem>
-                                      <SelectItem value="Serverless">Serverless</SelectItem>
-                                      <SelectItem value="Event-driven">Event-driven</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Runtime</Label>
-                                  <Input value={newAppData.runtime || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, runtime: e.target.value }))} />
-                                </div>
-                              </div>
-                              <div className="space-y-2">
-                                <Label>Stack Tecnológica (Geral)</Label>
-                                <Input value={newAppData.techStack || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, techStack: e.target.value }))} />
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="infra" className="space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Plataforma</Label>
-                                  <Input value={newAppData.platform || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, platform: e.target.value }))} placeholder="Kubernetes, VM, PaaS" />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Cloud Provider</Label>
-                                  <Input value={newAppData.cloudProvider || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, cloudProvider: e.target.value }))} />
-                                </div>
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Namespace</Label>
-                                  <Input value={newAppData.namespace || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, namespace: e.target.value }))} />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Secrets Manager</Label>
-                                  <Input value={newAppData.secretsManager || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, secretsManager: e.target.value }))} />
-                                </div>
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="seguranca" className="space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Classificação de Dados</Label>
-                                  <Select value={newAppData.dataClassification || ""} onValueChange={(value) => setNewAppData(prev => ({ ...prev, dataClassification: value }))}>
-                                    <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="Público">Público</SelectItem>
-                                      <SelectItem value="Interno">Interno</SelectItem>
-                                      <SelectItem value="Sensível">Sensível</SelectItem>
-                                      <SelectItem value="LGPD">LGPD</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Identity Provider</Label>
-                                  <Input value={newAppData.identityProvider || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, identityProvider: e.target.value }))} />
-                                </div>
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Autenticação</Label>
-                                  <Input value={newAppData.authentication || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, authentication: e.target.value }))} placeholder="OAuth2, SAML" />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Conformidade</Label>
-                                  <Input value={newAppData.compliance || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, compliance: e.target.value }))} placeholder="LGPD, ISO, PCI" />
-                                </div>
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="integracao" className="space-y-4">
-                              <div className="space-y-2">
-                                <Label>APIs Expostas (Swagger/OpenAPI Link)</Label>
-                                <Input value={newAppData.apiExposed || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, apiExposed: e.target.value }))} />
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Eventos Publicados</Label>
-                                  <Input value={newAppData.eventsPublished || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, eventsPublished: e.target.value }))} placeholder="Kafka, SNS" />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Eventos Consumidos</Label>
-                                  <Input value={newAppData.eventsConsumed || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, eventsConsumed: e.target.value }))} />
-                                </div>
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="qualidade" className="space-y-4">
-                              <div className="space-y-2">
-                                <Label>Repositório de Código</Label>
-                                <Input value={newAppData.repository || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, repository: e.target.value }))} />
-                              </div>
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Pipeline CI/CD</Label>
-                                  <Input value={newAppData.pipeline || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, pipeline: e.target.value }))} />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Deploy Strategy</Label>
-                                  <Input value={newAppData.deployStrategy || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, deployStrategy: e.target.value }))} placeholder="Blue/Green, Canary" />
-                                </div>
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="obs" className="space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                  <Label>Logs (Kibana/Dynatrace)</Label>
-                                  <Input value={newAppData.logsLink || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, logsLink: e.target.value }))} />
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Métricas</Label>
-                                  <Input value={newAppData.metricsLink || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, metricsLink: e.target.value }))} />
-                                </div>
-                              </div>
-                              <div className="space-y-2">
-                                <Label>Dashboards</Label>
-                                <Input value={newAppData.dashboards || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, dashboards: e.target.value }))} />
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="doc" className="space-y-4">
-                              <div className="space-y-2">
-                                <Label>README / Wiki Link</Label>
-                                <Input value={newAppData.readmeLink || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, readmeLink: e.target.value }))} />
-                              </div>
-                              <div className="space-y-2">
-                                <Label>Guia de Onboarding</Label>
-                                <Input value={newAppData.onboardingGuide || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, onboardingGuide: e.target.value }))} />
-                              </div>
-                            </TabsContent>
-
-                            <TabsContent value="ciclo" className="space-y-4">
-                              <div className="space-y-2">
-                                <Label>Roadmap</Label>
-                                <Input value={newAppData.roadmap || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, roadmap: e.target.value }))} />
-                              </div>
-                              <div className="space-y-2">
-                                <Label>Riscos Conhecidos</Label>
-                                <Textarea value={newAppData.knownRisks || ""} onChange={(e) => setNewAppData(prev => ({ ...prev, knownRisks: e.target.value }))} />
-                              </div>
-                            </TabsContent>
-                          </Tabs>
-                        </div>
-                      </ScrollArea>
-                      <DialogFooter className="p-6 border-t">
-                        <Button variant="outline" onClick={() => setIsAppModalOpen(false)}>Cancelar</Button>
-                        <Button onClick={handleCreateApp} disabled={isLoading}>
-                          {isLoading ? <Loader2 size={16} className="animate-spin mr-2" /> : <Check size={16} className="mr-2" />}
-                          Salvar Aplicação
-                        </Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
-                )}
-              </CardHeader>
-              <CardContent>
-                {acronym.applications && acronym.applications.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {acronym.applications.map((app) => (
-                      <div key={app.id} className="p-4 border rounded-lg hover:bg-muted/30 transition-colors">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-bold text-primary">{app.name}</h4>
-                          <Badge variant="outline">{app.type || "N/A"}</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground line-clamp-2">
-                          {app.description || "Nenhuma descrição fornecida."}
-                        </p>
-                        <div className="mt-4 flex flex-col gap-2">
-                          <div className="flex items-center justify-between text-[10px] text-muted-foreground uppercase tracking-wider font-medium">
-                            <span>Status: {app.status || "Ativo"}</span>
-                            <span>Criado em: {new Date(app.createdAt).toLocaleDateString('pt-BR')}</span>
-                          </div>
-                          {app.ownership?.team && (
-                            <div className="text-[10px] text-muted-foreground">
-                              TEAM: <span className="font-bold text-foreground">{app.ownership.team.name}</span>
-                            </div>
-                          )}
-                          {app.environments && app.environments.length > 0 && (
-                            <div className="flex gap-1 flex-wrap">
-                              {app.environments.map((ae: any) => (
-                                <Badge key={ae.id} variant="secondary" className="text-[8px] h-4">
-                                  {ae.environment.name}
-                                </Badge>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-center justify-center py-12 text-center border-2 border-dashed rounded-lg">
-                    <Box size={48} className="text-muted-foreground mb-4 opacity-20" />
-                    <h3 className="text-lg font-medium">Nenhuma aplicação encontrada</h3>
-                    <p className="text-sm text-muted-foreground max-w-sm mt-1">
-                      Não existem aplicações registradas para esta sigla no momento.
-                    </p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          )}
         </div>
       </div>
     </div>

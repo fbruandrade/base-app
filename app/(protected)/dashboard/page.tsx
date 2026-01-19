@@ -1,7 +1,6 @@
 
 import { 
   Search, 
-  Plus, 
   BrainCircuit, 
   UserRoundSearch
 } from "lucide-react";
@@ -10,8 +9,13 @@ import { headers } from "next/headers";
 import { getAcronymsStats } from "@/app/(protected)/acronym/_actions/acronym-actions";
 import { DraggableDashboard } from "./_components/draggable-dashboard";
 import { getDashboardConfig, getUserAcronyms } from "./_actions/dashboard-actions";
+import { ResourceWizard } from "./_components/resource-wizard";
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams?: { create?: string };
+}) {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -20,8 +24,9 @@ export default async function DashboardPage() {
   const dashboardConfig = await getDashboardConfig();
   const userAcronyms = await getUserAcronyms();
   
-  // @ts-ignore
-  const isImpersonated = !!session?.session?.impersonatedBy || !!session?.session?.metadata?.impersonatedBy;
+  const isImpersonated =
+    !!(session as any)?.session?.impersonatedBy ||
+    !!(session as any)?.session?.metadata?.impersonatedBy;
   const firstName = session?.user?.name ? session.user.name.split(' ')[0] : "Usuário";
 
   return (
@@ -52,10 +57,7 @@ export default async function DashboardPage() {
               <Search size={18} />
               <span>Buscar</span>
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-sm font-medium hover:bg-primary/90 transition-colors text-primary-foreground shadow-sm">
-              <Plus size={18} />
-              <span>Novo Recurso</span>
-            </button>
+            <ResourceWizard initialOpen={searchParams?.create === "1"} />
           </div>
         </div>
       </section>

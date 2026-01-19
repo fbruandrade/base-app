@@ -23,8 +23,8 @@ import {
 } from "@/components/ui/avatar";
 
 export function UserNav({ initialSession }: { initialSession?: any }) {
-  // @ts-ignore
-  const { data: session, isPending } = authClient.useSession({
+  const client = authClient as any
+  const { data: session, isPending } = client.useSession({
     fetchOptions: {
       initialData: initialSession
     }

@@ -21,8 +21,8 @@ export default function ResetPasswordPage() {
     setSuccess(false)
 
     try {
-      // @ts-ignore - forgetPassword exist in better-auth but might not be correctly typed in this version
-      await authClient.forgetPassword({
+      const client = authClient as any
+      await client.forgetPassword({
         email,
         redirectTo: "/reset-password/confirm",
       }, {

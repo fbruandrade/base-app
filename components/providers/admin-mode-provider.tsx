@@ -1,27 +1,41 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 interface AdminModeContextType {
   isAdminMode: boolean;
+  isImpersonated: boolean;
   toggleAdminMode: () => void;
 }
 
 const AdminModeContext = createContext<AdminModeContextType | undefined>(undefined);
 
-export function AdminModeProvider({ children }: { children: React.ReactNode }) {
-  const [isAdminMode, setIsAdminMode] = useState(false);
+export function AdminModeProvider({
+  children,
+  isImpersonated = false,
+}: {
+  children: React.ReactNode;
+  isImpersonated?: boolean;
+}) {
+  const [storedIsAdminMode, setStoredIsAdminMode] = useState(() => {
+    if (typeof window === "undefined") return false;
+    if (isImpersonated) return false;
+    return localStorage.getItem("admin-mode") === "true";
+  });
 
-  // Carregar do localStorage no cliente
+  // Se entrar em impersonation, garantir que o localStorage volte ao padrão.
   useEffect(() => {
-    const saved = localStorage.getItem("admin-mode");
-    if (saved === "true") {
-      setIsAdminMode(true);
+    if (isImpersonated) {
+      localStorage.setItem("admin-mode", "false");
     }
-  }, []);
+  }, [isImpersonated]);
+
+  const isAdminMode = isImpersonated ? false : storedIsAdminMode;
 
   const toggleAdminMode = () => {
-    setIsAdminMode((prev) => {
+    if (isImpersonated) return;
+
+    setStoredIsAdminMode((prev) => {
       const next = !prev;
       localStorage.setItem("admin-mode", String(next));
       return next;
@@ -29,7 +43,7 @@ export function AdminModeProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AdminModeContext.Provider value={{ isAdminMode, toggleAdminMode }}>
+    <AdminModeContext.Provider value={{ isAdminMode, isImpersonated, toggleAdminMode }}>
       {children}
     </AdminModeContext.Provider>
   );

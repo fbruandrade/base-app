@@ -5,8 +5,8 @@ import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 
 export function PublicNav({ initialSession }: { initialSession?: any }) {
-  // @ts-ignore
-  const { data: session } = authClient.useSession({
+  const client = authClient as any
+  const { data: session } = client.useSession({
     fetchOptions: {
       initialData: initialSession
     }

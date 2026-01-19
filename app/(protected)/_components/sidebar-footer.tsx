@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { 
-  Settings,
   User,
   Sun,
   Moon,
@@ -24,7 +23,7 @@ import { Switch } from "@/components/ui/switch";
 import { useTheme } from "next-themes";
 import { signOut, authClient } from "@/lib/auth-client";
 import React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import {
   Avatar,
@@ -64,11 +63,11 @@ function NavItem({ icon, label, active = false, onClick, href }: NavItemProps) {
 }
 
 export function SidebarFooter({ initialSession }: { initialSession?: any }) {
-  const router = useRouter();
+  const pathname = usePathname();
   const [mounted, setMounted] = React.useState(false);
   const { theme, setTheme } = useTheme();
   const { isAdminMode, toggleAdminMode } = useAdminMode();
-  // @ts-ignore
+  // @ts-expect-error - Tipagem do authClient não está totalmente alinhada com o retorno do hook no app.
   const { data: session, isPending } = authClient.useSession({
     fetchOptions: {
       initialData: initialSession
@@ -83,9 +82,9 @@ export function SidebarFooter({ initialSession }: { initialSession?: any }) {
   // Após montar no cliente, o hook deve assumir o controle total
   const currentSession = mounted ? (session || initialSession) : initialSession;
   const user = currentSession?.user;
-  // @ts-ignore
   const isImpersonated = !!currentSession?.session?.impersonatedBy || !!currentSession?.session?.metadata?.impersonatedBy;
   const isAdmin = user?.role === "admin";
+  const effectiveIsAdminMode = isImpersonated ? false : (isAdminMode || pathname.startsWith("/admin"));
   const initials = user?.name
     ?.split(" ")
     .map((n: string) => n[0])
@@ -94,7 +93,7 @@ export function SidebarFooter({ initialSession }: { initialSession?: any }) {
     .substring(0, 2) || "U";
 
   const handleAdminToggle = () => {
-    const nextMode = !isAdminMode;
+    const nextMode = !effectiveIsAdminMode;
     toggleAdminMode();
     // Forçar recarregamento para garantir que o menu e a página reflitam o novo modo
     window.location.href = nextMode ? "/admin" : "/dashboard";
@@ -140,10 +139,10 @@ export function SidebarFooter({ initialSession }: { initialSession?: any }) {
     <div className="px-3 space-y-1">
       {isAdmin && (
         <NavItem 
-          icon={isAdminMode ? <LayoutDashboard size={20} /> : <ShieldCheck size={20} />} 
-          label={isAdminMode ? "Ir para o Sistema" : "Administração"} 
+          icon={effectiveIsAdminMode ? <LayoutDashboard size={20} /> : <ShieldCheck size={20} />} 
+          label={effectiveIsAdminMode ? "Ir para o Sistema" : "Administração"} 
           onClick={handleAdminToggle}
-          active={isAdminMode}
+          active={effectiveIsAdminMode}
         />
       )}
       

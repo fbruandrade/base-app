@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useMemo, useState } from "react"
 import {
   DndContext,
   closestCenter,
@@ -124,7 +124,7 @@ export function DraggableDashboard({ stats, userAcronyms, initialConfig }: {
 }) {
   const [isEditing, setIsEditing] = useState(false)
   
-  const defaultItems: DashboardItem[] = [
+  const defaultItems: DashboardItem[] = useMemo(() => [
     { id: 'stat-apis', type: 'stat', visible: true, size: 'normal', content: { label: 'APIS ATIVAS', value: '124', trend: '+12 esta semana', trendPositive: true, icon: <Layers size={16} /> } },
     { id: 'stat-apps', type: 'stat', visible: true, size: 'normal', content: { label: 'APLICAÇÕES', value: '48', status: 'Todas operacionais', statusType: 'success', icon: <Box size={16} /> } },
     { id: 'stat-ia', type: 'stat', visible: true, size: 'normal', content: { label: 'MODELOS IA', value: '12', status: '1 Retreinamento pendente', statusType: 'warning', icon: <BrainCircuit size={16} /> } },
@@ -132,75 +132,56 @@ export function DraggableDashboard({ stats, userAcronyms, initialConfig }: {
     { id: 'res-user-acronyms', type: 'resource', visible: true, size: 'normal', content: { type: 'user-acronyms' } },
     { id: 'res-api', type: 'resource', visible: true, size: 'normal', content: { title: 'Catálogo de APIs', description: 'Gerencie endpoints, descubra serviços internos e monitore o consumo de APIs do ecossistema Safra.', tag: 'Estável', tagType: 'success', buttonText: 'Acessar Catálogo', primary: true, icon: <Layers size={24} /> } },
     { id: 'res-apps', type: 'resource', visible: true, size: 'normal', content: { title: 'Minhas Aplicações', description: 'Monitore deployments, visualize logs em tempo real e gerencie o ciclo de vida das suas aplicações.', tag: '48 Ativas', tagType: 'info', buttonText: 'Gerenciar Apps', primary: false, icon: <Box size={24} /> } },
-  ]
+  ], [stats.active, stats.total])
 
-  // Função para inicializar os itens com base na config
-  const initializeItems = () => {
-    const config = initialConfig;
-    
-    if (config && Array.isArray(config)) {
-      const reorderedItems = config.map((savedItem: any) => {
-        const itemId = typeof savedItem === 'string' ? savedItem : savedItem.id;
-        const originalItem = defaultItems.find(i => i.id === itemId);
-        if (!originalItem) return null;
-        
+  function buildItemsFromConfig(config: any): DashboardItem[] {
+    if (!config || !Array.isArray(config)) return defaultItems
+
+    const reorderedItems = config
+      .map((savedItem: any) => {
+        const itemId = typeof savedItem === "string" ? savedItem : savedItem.id
+        const originalItem = defaultItems.find((i) => i.id === itemId)
+        if (!originalItem) return null
+
         return {
           ...originalItem,
           visible: savedItem.visible !== undefined ? savedItem.visible : true,
-          size: savedItem.size || 'normal',
-          content: itemId === 'stat-siglas' 
-            ? { ...originalItem.content, value: stats.total.toString(), trend: `${stats.active} ativas` }
-            : originalItem.content
-        };
-      }).filter(Boolean) as DashboardItem[];
+          size: savedItem.size || "normal",
+        }
+      })
+      .filter(Boolean) as DashboardItem[]
 
-      const missingItems = defaultItems.filter(di => !reorderedItems.find(ri => ri.id === di.id));
-      return [...reorderedItems, ...missingItems];
-    }
-    
-    return defaultItems;
+    const missingItems = defaultItems.filter((di) => !reorderedItems.find((ri) => ri.id === di.id))
+    return [...reorderedItems, ...missingItems]
   }
 
-  const [items, setItems] = useState<DashboardItem[]>(initializeItems)
+  const [items, setItems] = useState<DashboardItem[]>(() => {
+    if (initialConfig) return buildItemsFromConfig(initialConfig)
 
-  // Atualizar apenas os stats de siglas se eles mudarem, sem alterar a ordem
-  useEffect(() => {
-    setItems(currentItems => currentItems.map(item => 
-      item.id === 'stat-siglas' 
-        ? { ...item, content: { ...item.content, value: stats.total.toString(), trend: `${stats.active} ativas` } }
-        : item
-    ));
-  }, [stats])
-
-  // Tenta carregar do localStorage apenas se não houver config inicial do servidor (hydrating fallback)
-  useEffect(() => {
-    if (!initialConfig) {
-      const savedLayout = localStorage.getItem('dashboard-layout');
-      if (savedLayout) {
-        try {
-          const config = JSON.parse(savedLayout);
-          if (Array.isArray(config)) {
-            const reorderedItems = config.map((savedItem: any) => {
-              const itemId = typeof savedItem === 'string' ? savedItem : savedItem.id;
-              const originalItem = defaultItems.find(i => i.id === itemId);
-              if (!originalItem) return null;
-              
-              return {
-                ...originalItem,
-                visible: savedItem.visible !== undefined ? savedItem.visible : true,
-                size: savedItem.size || 'normal'
-              };
-            }).filter(Boolean) as DashboardItem[];
-
-            const missingItems = defaultItems.filter(di => !reorderedItems.find(ri => ri.id === di.id));
-            setItems([...reorderedItems, ...missingItems]);
-          }
-        } catch (e) {
-          console.error("Erro ao carregar layout do localStorage", e);
-        }
-      }
+    try {
+      const savedLayout = window.localStorage.getItem("dashboard-layout")
+      if (!savedLayout) return defaultItems
+      const config = JSON.parse(savedLayout)
+      return buildItemsFromConfig(config)
+    } catch {
+      return defaultItems
     }
-  }, []);
+  })
+
+  const renderedItems = useMemo(() => {
+    return items.map((item) =>
+      item.id === "stat-siglas"
+        ? {
+            ...item,
+            content: {
+              ...item.content,
+              value: stats.total.toString(),
+              trend: `${stats.active} ativas`,
+            },
+          }
+        : item
+    )
+  }, [items, stats.active, stats.total])
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -257,8 +238,8 @@ export function DraggableDashboard({ stats, userAcronyms, initialConfig }: {
     persistConfig(newItems)
   }
 
-  const displayedStats = items.filter(i => i.type === 'stat' && (isEditing || i.visible))
-  const displayedResources = items.filter(i => i.type === 'resource' && (isEditing || i.visible))
+  const displayedStats = renderedItems.filter(i => i.type === 'stat' && (isEditing || i.visible))
+  const displayedResources = renderedItems.filter(i => i.type === 'resource' && (isEditing || i.visible))
 
   return (
     <div className="space-y-8">

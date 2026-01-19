@@ -1,0 +1,19 @@
+-- Remove application-related tables and auxiliary dimensions
+DROP TABLE IF EXISTS "application_environment" CASCADE;
+DROP TABLE IF EXISTS "application_ownership" CASCADE;
+DROP TABLE IF EXISTS "application_architecture" CASCADE;
+DROP TABLE IF EXISTS "architecture_diagram" CASCADE;
+DROP TABLE IF EXISTS "application_dependency" CASCADE;
+DROP TABLE IF EXISTS "application_infra" CASCADE;
+DROP TABLE IF EXISTS "application_security" CASCADE;
+DROP TABLE IF EXISTS "application_compliance" CASCADE;
+DROP TABLE IF EXISTS "api" CASCADE;
+DROP TABLE IF EXISTS "event_integration" CASCADE;
+DROP TABLE IF EXISTS "application_cicd" CASCADE;
+DROP TABLE IF EXISTS "application_observability" CASCADE;
+DROP TABLE IF EXISTS "incident" CASCADE;
+DROP TABLE IF EXISTS "application_docs" CASCADE;
+DROP TABLE IF EXISTS "application_metrics" CASCADE;
+DROP TABLE IF EXISTS "application" CASCADE;
+DROP TABLE IF EXISTS "environment" CASCADE;
+DROP TABLE IF EXISTS "team" CASCADE;

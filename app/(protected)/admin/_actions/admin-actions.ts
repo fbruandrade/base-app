@@ -9,8 +9,8 @@ async function checkAdmin() {
     headers: await headers()
   })
   
-  // @ts-ignore
-  if (session?.user?.role !== "admin") {
+  const role = (session?.user as any)?.role
+  if (role !== "admin") {
     throw new Error("Acesso negado: apenas administradores podem ver estas informações.")
   }
 }

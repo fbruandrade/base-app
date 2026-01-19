@@ -9,8 +9,8 @@ async function checkAdmin() {
     headers: await headers()
   })
   
-  // @ts-ignore
-  if (session?.user?.role !== "admin") {
+  const role = (session?.user as any)?.role
+  if (role !== "admin") {
     throw new Error("Acesso negado: apenas administradores podem realizar estas ações.")
   }
 }
@@ -24,9 +24,9 @@ export async function listUsers(options: {
 }) {
   await checkAdmin()
   
-  // O better-auth admin plugin expõe métodos através do auth.api
-  // @ts-ignore
-  return await auth.api.listUsers({
+  // O better-auth admin plugin expõe métodos através do auth.api (tipagem pode variar por versão)
+  const api = auth.api as any
+  return await api.listUsers({
     headers: await headers(),
     query: options
   })
@@ -34,8 +34,8 @@ export async function listUsers(options: {
 
 export async function banUser(userId: string, reason?: string) {
   await checkAdmin()
-  // @ts-ignore
-  return await auth.api.banUser({
+  const api = auth.api as any
+  const result = await api.banUser({
     headers: await headers(),
     body: {
       userId,
@@ -43,24 +43,26 @@ export async function banUser(userId: string, reason?: string) {
     }
   })
   revalidatePath('/admin/users')
+  return result
 }
 
 export async function unbanUser(userId: string) {
   await checkAdmin()
-  // @ts-ignore
-  return await auth.api.unbanUser({
+  const api = auth.api as any
+  const result = await api.unbanUser({
     headers: await headers(),
     body: {
       userId
     }
   })
   revalidatePath('/admin/users')
+  return result
 }
 
 export async function setRole(userId: string, role: string) {
   await checkAdmin()
-  // @ts-ignore
-  return await auth.api.setRole({
+  const api = auth.api as any
+  const result = await api.setRole({
     headers: await headers(),
     body: {
       userId,
@@ -68,16 +70,18 @@ export async function setRole(userId: string, role: string) {
     }
   })
   revalidatePath('/admin/users')
+  return result
 }
 
 export async function removeUser(userId: string) {
   await checkAdmin()
-  // @ts-ignore
-  return await auth.api.removeUser({
+  const api = auth.api as any
+  const result = await api.removeUser({
     headers: await headers(),
     body: {
       userId
     }
   })
   revalidatePath('/admin/users')
+  return result
 }
