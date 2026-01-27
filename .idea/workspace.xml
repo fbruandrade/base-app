@@ -5,60 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8dd96e81-461d-4ebe-8a62-49d7d180a451" name="Changes" comment="Add dashboard, admin, and acronym management features">
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/_actions/authz-actions.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-teams-manager.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/membership-actions.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/team-actions.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/_actions/rbac-actions.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/_components/rbac-manager.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(protected)/dashboard/_components/resource-wizard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/architecture.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/auth-and-rbac.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/data-model.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/modules/admin-permissions.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/modules/dashboard.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hooks/use-authz.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/authz.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/cache.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/prisma/migrations/20260107123423_init/migration.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/prisma/migrations/20260107125848_authz_versions/migration.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/prisma/migrations/20260111224300_remove_applications/migration.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/prisma/migrations/migration_lock.toml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/prisma/seed.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/manual-rbac-check.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.output.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(auth)/reset-password/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/reset-password/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/_components/sidebar-footer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_components/sidebar-footer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/_components/sidebar-nav.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_components/sidebar-nav.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-detail-view.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-detail-view.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/[code]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/[code]/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_actions/acronym-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/acronym-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/_actions/admin-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/_actions/admin-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/_actions/user-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/_actions/user-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/permissions/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/users/_components/user-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/users/_components/user-list.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/_actions/acronym-actions.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/_actions/application-actions.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/_components/application-manager.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/page.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/_actions/dashboard-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/_actions/dashboard-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/_components/draggable-dashboard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/_components/draggable-dashboard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/providers/admin-mode-provider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/providers/admin-mode-provider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/public-nav.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/public-nav.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/user-nav.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/user-nav.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/prisma.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/prisma.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/prisma.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/prisma.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +20,7 @@
     </persistenceIdMap>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="123" />
+    <option name="cachedIndexableFilesCount" value="124" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -80,6 +29,9 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -116,13 +68,30 @@
     "npm.Next.js: server-side.executor": "Run",
     "npm.db:push.executor": "Run",
     "npm.db:studio.executor": "Run",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.selected.configurable": "junie.application.models",
     "show.migrate.to.gradle.popup": "false",
     "to.speed.mode.migration.done": "true",
     "ts.external.directory.path": "/Users/fandrade/WebstormProjects/base-app/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="QodanaHighlightedReportService">
+    <option name="localRunNotPublishedPersistedInfo">
+      <LocalReportPersistedInfo>
+        <option name="path" value="/private/var/folders/3f/d9bl8kc914zd57rwb1rxjtmw0000gn/T/qodana_output/qodana.sarif.json" />
+        <option name="reportGuid" value="e159472b-35cb-49e1-b423-c2e1ba93aef4" />
+        <option name="reportName" value="base-app/qodana/2026-01-26" />
+      </LocalReportPersistedInfo>
+    </option>
+  </component>
+  <component name="QodanaIsSelectedPersistenceService">
+    <option name="selectedOrLoading" value="true" />
+  </component>
+  <component name="QodanaReportsService">
+    <option name="descriptions">
+      <ReportDescription localRun="true" path="/private/var/folders/3f/d9bl8kc914zd57rwb1rxjtmw0000gn/T/qodana_output/qodana.sarif.json" reportGuid="e159472b-35cb-49e1-b423-c2e1ba93aef4" reportId="base-app/qodana/2026-01-26" />
+    </option>
+  </component>
   <component name="RecapSpentCounter">
     <option name="endsOfQuotaMs" value="1767835803388" />
     <option name="spentUsd" value="0.20261024" />
@@ -227,7 +196,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.29346.242" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.30387.83" />
       </set>
     </attachedChunks>
   </component>
@@ -248,12 +217,27 @@
       <workItem from="1768067742824" duration="10228000" />
       <workItem from="1768176732182" duration="2742000" />
       <workItem from="1768182195934" duration="10007000" />
-      <workItem from="1768673760009" duration="4560000" />
+      <workItem from="1768673760009" duration="7739000" />
+      <workItem from="1769209504975" duration="1258000" />
+      <workItem from="1769307166038" duration="3915000" />
     </task>
+    <task id="LOCAL-00001" summary="Add dashboard, admin, and acronym management features">
+      <option name="closed" value="true" />
+      <created>1768845406804</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1768845406805</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Add dashboard, admin, and acronym management features" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add dashboard, admin, and acronym management features" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
