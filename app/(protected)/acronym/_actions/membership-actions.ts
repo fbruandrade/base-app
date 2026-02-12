@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { bumpUserAuthzVersion } from "@/lib/authz"
 import { revalidatePath } from "next/cache"
+import { getOrgRoleLabel, ORG_ROLE_OPTIONS } from "@/lib/org-roles"
 
 async function getSessionOrThrow() {
   const session = await auth.api.getSession({
@@ -33,43 +34,39 @@ export async function getMyAcronymMembership(acronymId: string) {
     },
     select: {
       id: true,
-      roleId: true,
-      role: {
-        select: {
-          key: true,
-          name: true,
-        },
-      },
+      role: true,
     },
   })
 
   return membership
     ? {
         exists: true as const,
-        roleId: membership.roleId,
-        roleKey: membership.role.key,
-        roleName: membership.role.name,
+        roleKey: membership.role,
+        roleName: getOrgRoleLabel(membership.role),
       }
     : {
         exists: false as const,
-        roleId: null,
         roleKey: null,
         roleName: null,
       }
 }
 
+export async function listOrgRoles() {
+  const session = await getSessionOrThrow()
+  requireAdmin(session)
+  return ORG_ROLE_OPTIONS
+}
+
 export async function updateMyAcronymMembershipRole(input: {
   acronymId: string
-  roleId: string
+  roleKey: string
 }) {
   const session = await getSessionOrThrow()
   requireAdmin(session)
 
-  const role = await prisma.role.findUnique({
-    where: { id: input.roleId },
-    select: { id: true },
-  })
-  if (!role) throw new Error("Perfil inválido")
+  const roleKey = input.roleKey.trim()
+  const isAllowed = ORG_ROLE_OPTIONS.some((r) => r.key === roleKey)
+  if (!isAllowed) throw new Error("Perfil inválido")
 
   await prisma.acronymMembership.upsert({
     where: {
@@ -79,12 +76,12 @@ export async function updateMyAcronymMembershipRole(input: {
       },
     },
     update: {
-      roleId: input.roleId,
+      role: roleKey,
     },
     create: {
       acronymId: input.acronymId,
       userId: session.user.id,
-      roleId: input.roleId,
+      role: roleKey,
     },
   })
 

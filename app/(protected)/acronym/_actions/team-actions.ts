@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { bumpUserAuthzVersion, getEffectivePermissionKeys } from "@/lib/authz"
+import { DEFAULT_ORG_ROLE_KEY, ORG_ROLE_OPTIONS } from "@/lib/org-roles"
 
 async function getSessionOrThrow() {
   const session = await auth.api.getSession({
@@ -30,9 +31,11 @@ async function isGlobalGovernance(userId: string) {
 async function canManageAcronymTeams(input: {
   userId: string
   isAdmin: boolean
+  isGovernance: boolean
   acronymId: string
 }) {
   if (input.isAdmin) return true
+  if (input.isGovernance) return true
 
   // Mantém o atalho para governança global (MVP)
   if (await isGlobalGovernance(input.userId)) return true
@@ -48,12 +51,14 @@ async function canManageAcronymTeams(input: {
 
 export async function canManageTeams() {
   const session = await getSessionOrThrow()
-  const isAdmin = (session.user as any)?.role === "admin"
+  const role = (session.user as any)?.role
+  const isAdmin = role === "admin"
+  const isGovernance = role === "governance"
 
   // Compat: essa função é usada como “flag global” no client,
   // mas a autorização real é verificada nas actions com `acronymId`.
   // Aqui retornamos true apenas se for admin ou governança global.
-  if (isAdmin) return true
+  if (isAdmin || isGovernance) return true
   return await isGlobalGovernance(session.user.id)
 }
 
@@ -78,7 +83,10 @@ export async function listAcronymTeams(acronymId: string) {
 export async function listRoles() {
   await getSessionOrThrow()
 
+  const allowedKeys = ORG_ROLE_OPTIONS.map((role) => role.key)
+
   return prisma.role.findMany({
+    where: { key: { in: allowedKeys } },
     orderBy: [{ isSystem: "desc" }, { name: "asc" }],
     select: { id: true, key: true, name: true },
   })
@@ -108,11 +116,14 @@ export async function createAcronymTeam(input: {
   type?: string
 }) {
   const session = await getSessionOrThrow()
-  const isAdmin = (session.user as any)?.role === "admin"
+  const role = (session.user as any)?.role
+  const isAdmin = role === "admin"
+  const isGovernance = role === "governance"
 
   const allowed = await canManageAcronymTeams({
     userId: session.user.id,
     isAdmin,
+    isGovernance,
     acronymId: input.acronymId,
   })
   if (!allowed) throw new Error("Acesso negado")
@@ -132,7 +143,9 @@ export async function addAcronymTeamMember(input: {
   roleId: string
 }) {
   const session = await getSessionOrThrow()
-  const isAdmin = (session.user as any)?.role === "admin"
+  const role = (session.user as any)?.role
+  const isAdmin = role === "admin"
+  const isGovernance = role === "governance"
 
   const team = await prisma.acronymTeam.findUnique({
     where: { id: input.teamId },
@@ -143,17 +156,10 @@ export async function addAcronymTeamMember(input: {
   const allowed = await canManageAcronymTeams({
     userId: session.user.id,
     isAdmin,
+    isGovernance,
     acronymId: team.acronymId,
   })
   if (!allowed) throw new Error("Acesso negado")
-
-  const developerRole = await prisma.role.findUnique({
-    where: { key: "developer" },
-    select: { id: true },
-  })
-  if (!developerRole) {
-    throw new Error("Configuração inválida: papel 'developer' não encontrado")
-  }
 
   await prisma.$transaction([
     prisma.acronymTeamMember.upsert({
@@ -184,8 +190,8 @@ export async function addAcronymTeamMember(input: {
       create: {
         acronymId: team.acronymId,
         userId: input.userId,
-        // regra: entra como developer por padrão (papel na sigla)
-        roleId: developerRole.id,
+        // regra: entra como developer por padrao (papel na sigla)
+        role: DEFAULT_ORG_ROLE_KEY,
       },
     }),
   ])
@@ -195,7 +201,9 @@ export async function addAcronymTeamMember(input: {
 
 export async function removeAcronymTeamMember(input: { teamId: string; userId: string }) {
   const session = await getSessionOrThrow()
-  const isAdmin = (session.user as any)?.role === "admin"
+  const role = (session.user as any)?.role
+  const isAdmin = role === "admin"
+  const isGovernance = role === "governance"
 
   const team = await prisma.acronymTeam.findUnique({
     where: { id: input.teamId },
@@ -206,6 +214,7 @@ export async function removeAcronymTeamMember(input: { teamId: string; userId: s
   const allowed = await canManageAcronymTeams({
     userId: session.user.id,
     isAdmin,
+    isGovernance,
     acronymId: team.acronymId,
   })
   if (!allowed) throw new Error("Acesso negado")

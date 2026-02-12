@@ -19,8 +19,7 @@ import {
   SelectValue 
 } from "@/components/ui/select"
 import { updateAcronym, AcronymUpdateData } from "../../_actions/acronym-actions"
-import { listRoles } from "@/app/(protected)/acronym/_actions/team-actions"
-import { getMyAcronymMembership, updateMyAcronymMembershipRole } from "@/app/(protected)/acronym/_actions/membership-actions"
+import { getMyAcronymMembership, listOrgRoles, updateMyAcronymMembershipRole } from "@/app/(protected)/acronym/_actions/membership-actions"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { AcronymTeamsManager } from "./acronym-teams-manager"
@@ -53,7 +52,7 @@ interface Acronym {
   projectTeam: TeamMember[]
 }
 
-type RoleOption = { id: string; key: string; name: string }
+type RoleOption = { key: string; label: string }
 
 export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }: { acronym: Acronym, isAdmin: boolean, isMember: boolean }) {
   const router = useRouter()
@@ -67,7 +66,7 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
   // Admin: permitir editar a própria associação (membership) nesta sigla
   const [myMembershipLoading, setMyMembershipLoading] = useState(false)
   const [membershipRoles, setMembershipRoles] = useState<RoleOption[]>([])
-  const [myRoleId, setMyRoleId] = useState<string>("")
+  const [myRoleKey, setMyRoleKey] = useState<string>("")
   const [myRoleLabel, setMyRoleLabel] = useState<string>("")
   const [savingMyMembership, setSavingMyMembership] = useState(false)
   const [formData, setFormData] = useState<Partial<AcronymUpdateData>>({
@@ -98,7 +97,7 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
       setMyMembershipLoading(true)
       try {
         const [roles, membership] = await Promise.all([
-          listRoles(),
+          listOrgRoles(),
           getMyAcronymMembership(initialAcronym.id),
         ])
 
@@ -107,17 +106,17 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
         const r = roles as any as RoleOption[]
         setMembershipRoles(r)
 
-        const roleId = (membership as any)?.exists ? (membership as any).roleId : ""
+        const roleKey = (membership as any)?.exists ? (membership as any).roleKey : ""
         const roleLabel = (membership as any)?.exists
-          ? `${(membership as any).roleName} (${(membership as any).roleKey})`
+          ? (membership as any).roleName
           : "Sem associação"
         setMyRoleLabel(roleLabel)
 
-        if (roleId) {
-          setMyRoleId(roleId)
+        if (roleKey) {
+          setMyRoleKey(roleKey)
         } else {
           const dev = r.find(x => x.key === "developer")
-          if (dev) setMyRoleId(dev.id)
+          if (dev) setMyRoleKey(dev.key)
         }
       } catch (e: any) {
         if (!cancelled) toast.error(e?.message || "Falha ao carregar sua associação")
@@ -134,12 +133,12 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
   }, [isAdmin, initialAcronym.id])
 
   const handleSaveMyMembership = async () => {
-    if (!myRoleId) return
+    if (!myRoleKey) return
     setSavingMyMembership(true)
     try {
       await updateMyAcronymMembershipRole({
         acronymId: initialAcronym.id,
-        roleId: myRoleId,
+        roleKey: myRoleKey,
       })
       toast.success("Associação atualizada")
       router.refresh()
@@ -604,14 +603,14 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
                             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-end">
                               <div className="space-y-2">
                                 <Label>Perfil na sigla</Label>
-                                <Select value={myRoleId} onValueChange={setMyRoleId}>
+                                <Select value={myRoleKey} onValueChange={setMyRoleKey}>
                                   <SelectTrigger disabled={myMembershipLoading || savingMyMembership}>
                                     <SelectValue placeholder="Selecione um perfil" />
                                   </SelectTrigger>
                                   <SelectContent>
                                     {membershipRoles.map((r) => (
-                                      <SelectItem key={r.id} value={r.id}>
-                                        {r.name} ({r.key})
+                                      <SelectItem key={r.key} value={r.key}>
+                                        {r.label}
                                       </SelectItem>
                                     ))}
                                   </SelectContent>
@@ -621,7 +620,7 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
                               <Button
                                 type="button"
                                 onClick={handleSaveMyMembership}
-                                disabled={!myRoleId || myMembershipLoading || savingMyMembership}
+                                disabled={!myRoleKey || myMembershipLoading || savingMyMembership}
                                 className="gap-2"
                               >
                                 {savingMyMembership ? <Loader2 className="h-4 w-4 animate-spin" /> : null}

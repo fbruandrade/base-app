@@ -74,7 +74,7 @@ async function main() {
     data: {
       acronymId: acronym.id,
       userId: user.id,
-      roleId: developerRole.id,
+      role: "developer",
     },
   });
 

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { ALL_ORG_PERMISSION_KEYS, getOrgRolePermissionKeys } from "@/lib/org-roles";
 
 export type PermissionKey = string;
 
@@ -44,7 +45,7 @@ export async function getEffectivePermissionKeys(input: {
 }): Promise<PermissionKey[]> {
   const { userId, acronymId } = input;
 
-  const [globalTeamRoles, membershipRole, teamRoles] = await Promise.all([
+  const [globalTeamRoles, membershipRole, teamRoles, user] = await Promise.all([
     prisma.globalTeamMember.findMany({
       where: { userId },
       select: {
@@ -58,13 +59,7 @@ export async function getEffectivePermissionKeys(input: {
     acronymId
       ? prisma.acronymMembership.findUnique({
           where: { acronymId_userId: { acronymId, userId } },
-          select: {
-            role: {
-              select: {
-                permissions: { select: { permission: { select: { key: true } } } },
-              },
-            },
-          },
+          select: { role: true },
         })
       : null,
     acronymId
@@ -79,16 +74,55 @@ export async function getEffectivePermissionKeys(input: {
           },
         })
       : [],
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    }),
   ]);
 
   const keys = new Set<string>();
+
+  const globalRole = user?.role ?? null;
+  const globalRoleKey = globalRole === "user" ? "standard_user" : globalRole;
+
+  const globalRolePermissions = globalRoleKey
+    ? await prisma.role.findUnique({
+        where: { key: globalRoleKey },
+        select: {
+          permissions: { select: { permission: { select: { key: true } } } },
+        },
+      })
+    : null;
+
+  const addReadOnlyOrgPermissions = () => {
+    for (const k of ALL_ORG_PERMISSION_KEYS) {
+      if (k.endsWith(".read")) keys.add(k);
+    }
+  };
+
+  if (globalRole !== "admin") {
+    addReadOnlyOrgPermissions();
+  }
+
+  if (globalRole === "admin") {
+    for (const k of ALL_ORG_PERMISSION_KEYS) keys.add(k);
+    keys.add("admin.roles.manage");
+    keys.add("admin.group_mapping.manage");
+  } else if (globalRole === "governance") {
+    keys.add("acronym.team.manage");
+    keys.add("admin.group_mapping.manage");
+  }
+
+  if (globalRolePermissions) {
+    for (const rp of globalRolePermissions.permissions) keys.add(rp.permission.key);
+  }
 
   for (const g of globalTeamRoles) {
     for (const rp of g.role.permissions) keys.add(rp.permission.key);
   }
 
   if (membershipRole?.role) {
-    for (const rp of membershipRole.role.permissions) keys.add(rp.permission.key);
+    for (const k of getOrgRolePermissionKeys(membershipRole.role)) keys.add(k);
   }
 
   for (const t of teamRoles) {

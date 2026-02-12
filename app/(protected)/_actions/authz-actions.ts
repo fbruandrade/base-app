@@ -9,6 +9,7 @@ import {
   getGlobalAuthzVersion,
   getUserAuthzVersion,
 } from "@/lib/authz";
+import { getOrgRoleLabel } from "@/lib/org-roles";
 
 type MyAcronym = {
   id: string;
@@ -67,7 +68,7 @@ export async function getMyAcronyms(): Promise<MyAcronym[]> {
     where: { userId: session.user.id },
     select: {
       acronym: { select: { id: true, code: true, name: true } },
-      role: { select: { key: true, name: true } },
+      role: true,
     },
     orderBy: {
       acronym: { code: "asc" },
@@ -78,8 +79,8 @@ export async function getMyAcronyms(): Promise<MyAcronym[]> {
     id: m.acronym.id,
     code: m.acronym.code,
     name: m.acronym.name,
-    roleKey: m.role.key,
-    roleName: m.role.name,
+    roleKey: m.role,
+    roleName: getOrgRoleLabel(m.role),
   }));
 
   await cacheSetJson(cacheKey, result, { ttlSeconds: 60 });

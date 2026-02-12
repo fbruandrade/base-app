@@ -6,8 +6,26 @@
   <component name="ChangeListManager">
     <list default="true" id="8dd96e81-461d-4ebe-8a62-49d7d180a451" name="Changes" comment="Add dashboard, admin, and acronym management features">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/_actions/authz-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_actions/authz-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/_components/sidebar-nav.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_components/sidebar-nav.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-detail-view.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-detail-view.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_actions/membership-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/membership-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_actions/team-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/team-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/_components/recent-users.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/_components/recent-users.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/permissions/_actions/rbac-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/_actions/rbac-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/permissions/_components/rbac-manager.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/_components/rbac-manager.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/users/_components/user-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/users/_components/user-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/_actions/dashboard-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/_actions/dashboard-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/data-model.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/data-model.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/authz.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/authz.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/prisma.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/prisma.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/seed.ts" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/seed.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/manual-rbac-check.ts" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/manual-rbac-check.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,8 +37,15 @@
       <entry key="_/Users/fandrade/WebstormProjects/base-app" value="37UbFgkKkGJLuQ0nt517S3WhkLV" />
     </persistenceIdMap>
   </component>
+  <component name="CopilotUserSelectedModel">
+    <selectedModels>
+      <entry key="chat-panel" value="GPT-5 mini" />
+      <entry key="agent-panel" value="GPT-5 mini" />
+      <entry key="edit-panel" value="GPT-5 mini" />
+    </selectedModels>
+  </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="124" />
+    <option name="cachedIndexableFilesCount" value="154" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -41,57 +66,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Docker.docker-compose.yml.minio: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml.postgres: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "main",
-    "javascript.preferred.runtime.type.id": "node",
-    "js.debugger.nextJs.config.created.client": "true",
-    "js.debugger.nextJs.config.created.server": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/Users/fandrade/WebstormProjects/base-app/components/ui",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "npm.Next.js: server-side.executor": "Run",
-    "npm.db:push.executor": "Run",
-    "npm.db:studio.executor": "Run",
-    "settings.editor.selected.configurable": "junie.application.models",
-    "show.migrate.to.gradle.popup": "false",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "/Users/fandrade/WebstormProjects/base-app/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Docker.docker-compose.yml.minio: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.postgres: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;new-prompt&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
+    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/fandrade/WebstormProjects/base-app/components/ui&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.Next.js: server-side.executor&quot;: &quot;Run&quot;,
+    &quot;npm.db:push.executor&quot;: &quot;Run&quot;,
+    &quot;npm.db:studio.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/fandrade/WebstormProjects/base-app/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="QodanaHighlightedReportService">
-    <option name="localRunNotPublishedPersistedInfo">
-      <LocalReportPersistedInfo>
-        <option name="path" value="/private/var/folders/3f/d9bl8kc914zd57rwb1rxjtmw0000gn/T/qodana_output/qodana.sarif.json" />
-        <option name="reportGuid" value="e159472b-35cb-49e1-b423-c2e1ba93aef4" />
-        <option name="reportName" value="base-app/qodana/2026-01-26" />
-      </LocalReportPersistedInfo>
-    </option>
-  </component>
-  <component name="QodanaIsSelectedPersistenceService">
-    <option name="selectedOrLoading" value="true" />
-  </component>
-  <component name="QodanaReportsService">
-    <option name="descriptions">
-      <ReportDescription localRun="true" path="/private/var/folders/3f/d9bl8kc914zd57rwb1rxjtmw0000gn/T/qodana_output/qodana.sarif.json" reportGuid="e159472b-35cb-49e1-b423-c2e1ba93aef4" reportId="base-app/qodana/2026-01-26" />
-    </option>
-  </component>
+}</component>
   <component name="RecapSpentCounter">
     <option name="endsOfQuotaMs" value="1767835803388" />
     <option name="spentUsd" value="0.20261024" />
@@ -185,8 +193,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="npm.db:push" />
         <item itemvalue="npm.db:studio" />
+        <item itemvalue="npm.db:push" />
         <item itemvalue="Docker.docker-compose.yml.postgres: Compose Deployment" />
         <item itemvalue="Docker.docker-compose.yml.minio: Compose Deployment" />
         <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
@@ -219,7 +227,12 @@
       <workItem from="1768182195934" duration="10007000" />
       <workItem from="1768673760009" duration="7739000" />
       <workItem from="1769209504975" duration="1258000" />
-      <workItem from="1769307166038" duration="3915000" />
+      <workItem from="1769307166038" duration="19679000" />
+      <workItem from="1769717471191" duration="14041000" />
+      <workItem from="1770256488344" duration="129000" />
+      <workItem from="1770390685730" duration="3094000" />
+      <workItem from="1770644431404" duration="3607000" />
+      <workItem from="1770811644799" duration="411000" />
     </task>
     <task id="LOCAL-00001" summary="Add dashboard, admin, and acronym management features">
       <option name="closed" value="true" />

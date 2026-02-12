@@ -100,7 +100,12 @@ export function SidebarNav() {
   const { isAdminMode, isImpersonated } = useAdminMode();
   
   // Determinar se o grupo Catálogos deve estar aberto
-  const isCatalogActive = pathname.startsWith("/acronym") || pathname.startsWith("/apis") || pathname.startsWith("/modelos-ia");
+  const isCatalogActive =
+    pathname.startsWith("/acronym") ||
+    pathname.startsWith("/projects") ||
+    pathname.startsWith("/applications") ||
+    pathname.startsWith("/apis") ||
+    pathname.startsWith("/modelos-ia");
 
   // Em rotas administrativas, sempre exibir o menu admin (exceto durante impersonation).
   const shouldShowAdminMenu = !isImpersonated && (isAdminMode || pathname.startsWith("/admin"));
@@ -129,7 +134,9 @@ export function SidebarNav() {
         initialOpen={isCatalogActive}
       >
         <NavItem icon={<Tag size={16} />} label="Siglas" href="/acronym" active={pathname.startsWith("/acronym")} isSubItem />
-        <NavItem icon={<Layers size={16} />} label="Catálogo de APIs" isSubItem />
+        <NavItem icon={<FolderOpen size={16} />} label="Projetos" href="/projects" active={pathname.startsWith("/projects")} isSubItem />
+        <NavItem icon={<Box size={16} />} label="Aplicações" href="/applications" active={pathname.startsWith("/applications")} isSubItem />
+        <NavItem icon={<Layers size={16} />} label="Catálogo de APIs" href="/apis" active={pathname.startsWith("/apis")} isSubItem />
         <NavItem icon={<BrainCircuit size={16} />} label="Modelos de IA" isSubItem />
       </NavGroup>
 

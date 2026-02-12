@@ -57,6 +57,7 @@ import {
   SelectValue 
 } from "@/components/ui/select"
 import { signUp } from "@/lib/auth-client"
+import { GLOBAL_ROLE_ORDER, getGlobalRoleLabel } from "@/lib/global-roles"
 import {
   Pagination,
   PaginationContent,
@@ -79,7 +80,7 @@ export function UserList() {
     name: "",
     email: "",
     password: "",
-    role: "user" as any
+    role: "standard_user" as any
   })
   const [isInviting, setIsInviting] = useState(false)
 
@@ -130,7 +131,7 @@ export function UserList() {
       } else {
         toast.success("Usuário criado com sucesso")
         setIsInviteModalOpen(false)
-        setInviteData({ name: "", email: "", password: "", role: "user" })
+        setInviteData({ name: "", email: "", password: "", role: "standard_user" })
         fetchUsers()
       }
     } catch (error: any) {
@@ -156,10 +157,10 @@ export function UserList() {
   }
 
   const handleToggleRole = async (userId: string, currentRole: string) => {
-    const newRole = currentRole === "admin" ? "user" : "admin"
+    const newRole = currentRole === "admin" ? "standard_user" : "admin"
     try {
       await setRole(userId, newRole)
-      toast.success(`Papel alterado para ${newRole}`)
+      toast.success(`Papel alterado para ${getGlobalRoleLabel(newRole)}`)
       fetchUsers()
     } catch (error: any) {
       toast.error("Erro ao alterar papel: " + error.message)
@@ -259,8 +260,11 @@ export function UserList() {
                     <SelectValue placeholder="Selecione o papel" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="user">Usuário Comum</SelectItem>
-                    <SelectItem value="admin">Administrador</SelectItem>
+                    {GLOBAL_ROLE_ORDER.map((roleKey) => (
+                      <SelectItem key={roleKey} value={roleKey}>
+                        {getGlobalRoleLabel(roleKey)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -329,7 +333,7 @@ export function UserList() {
                   </TableCell>
                   <TableCell>
                     <Badge variant="secondary" className="capitalize">
-                      {user.role || "user"}
+                      {getGlobalRoleLabel(user.role)}
                     </Badge>
                   </TableCell>
                   <TableCell className="hidden md:table-cell text-muted-foreground text-sm">

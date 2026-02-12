@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import { getGlobalRoleLabel } from "@/lib/global-roles"
 
 interface RecentUsersProps {
   users: {
@@ -45,8 +46,8 @@ export function RecentUsers({ users }: RecentUsersProps) {
                   </p>
                 </div>
                 <div className="ml-auto">
-                  <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
-                    {user.role === 'admin' ? 'Admin' : 'Usuário'}
+                  <Badge variant={user.role === "admin" ? "default" : "secondary"}>
+                    {getGlobalRoleLabel(user.role)}
                   </Badge>
                 </div>
               </div>

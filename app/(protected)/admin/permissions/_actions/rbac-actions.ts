@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { revalidatePath } from "next/cache"
 import { bumpGlobalAuthzVersion } from "@/lib/authz"
+import { ORG_ROLE_OPTIONS, getOrgRolePermissionKeys } from "@/lib/org-roles"
 
 async function getSessionUser() {
   const session = await auth.api.getSession({
@@ -43,8 +44,11 @@ async function requireAdmin() {
 
 async function requireAdminOrGovernanceForGroupMapping() {
   const user = await getSessionUser()
-  const isAdmin = (user as any).role === "admin"
+  const role = (user as any).role
+  const isAdmin = role === "admin"
   if (isAdmin) return user
+
+  if (role === "governance") return user
 
   const can = await isGovernanceMember(user.id)
   if (!can) {
@@ -67,6 +71,15 @@ export async function listRoles() {
       },
     },
   })
+}
+
+export async function listOrgRoles() {
+  await requireAdmin()
+  return ORG_ROLE_OPTIONS.map((role) => ({
+    key: role.key,
+    label: role.label,
+    permissionKeys: getOrgRolePermissionKeys(role.key),
+  }))
 }
 
 export async function createRole(data: { key: string; name: string; description?: string }) {

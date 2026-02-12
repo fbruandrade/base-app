@@ -6,6 +6,25 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Visibility {
+  INTERNAL
+  PRIVATE
+}
+
+enum ApiExposureType {
+  DIRECT
+  GATEWAY
+}
+
+enum EnvironmentType {
+  TI
+  TI_2
+  HML
+  HML_2
+  PREPROD
+  PROD
+}
+
 model User {
   id               String      @id
   name             String
@@ -26,9 +45,11 @@ model User {
   twofactors       TwoFactor[]
 
   // RBAC / Times
-  acronymMemberships AcronymMembership[]
-  acronymTeamMembers AcronymTeamMember[]
-  globalTeamMembers  GlobalTeamMember[]
+  acronymMemberships     AcronymMembership[]
+  acronymTeamMembers     AcronymTeamMember[]
+  globalTeamMembers      GlobalTeamMember[]
+  projectMemberships     ProjectMember[]
+  acronymInvitationsSent AcronymInvitation[]
 
   @@map("user")
 }
@@ -45,7 +66,7 @@ model AuthzMeta {
 // --- RBAC (papéis e permissões globais) ---
 model Role {
   id          String           @id @default(cuid())
-  key         String           @unique // ex: developer, tech_lead, platform_admin
+  key         String           @unique // ex: developer, tech_lead, admin
   name        String
   description String?
   isSystem    Boolean          @default(false)
@@ -54,7 +75,6 @@ model Role {
   permissions RolePermission[]
 
   // relacionamentos
-  acronymMemberships AcronymMembership[]
   acronymTeamMembers AcronymTeamMember[]
   globalTeamMembers  GlobalTeamMember[]
   groupMappings      ExternalGroupMapping[]
@@ -88,16 +108,17 @@ model RolePermission {
 }
 
 model Session {
-  id             String   @id
-  expiresAt      DateTime
-  token          String   @unique
-  createdAt      DateTime
-  updatedAt      DateTime
-  ipAddress      String?
-  userAgent      String?
-  userId         String
-  impersonatedBy String?
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                   String   @id
+  expiresAt            DateTime
+  token                String   @unique
+  createdAt            DateTime
+  updatedAt            DateTime
+  ipAddress            String?
+  userAgent            String?
+  userId               String
+  impersonatedBy       String?
+  activeOrganizationId String?
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("session")
@@ -152,6 +173,8 @@ model Acronym {
   code               String                     @unique
   name               String
   description        String?
+  logo               String?
+  metadata           String?
   createdAt          DateTime                   @default(now())
   updatedAt          DateTime                   @updatedAt
   categorization     String?
@@ -171,8 +194,11 @@ model Acronym {
   sustainabilityTeam SustainabilityTeamMember[]
 
   // novo modelo
-  memberships AcronymMembership[]
-  teams       AcronymTeam[]
+  memberships  AcronymMembership[]
+  teams        AcronymTeam[]
+  projects     Project[]
+  invitations  AcronymInvitation[]
+  applications Application[]
 
   groupMappings ExternalGroupMapping[]
 
@@ -183,18 +209,35 @@ model AcronymMembership {
   id        String   @id @default(cuid())
   acronymId String
   userId    String
-  roleId    String
+  role      String   @default("developer")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   acronym Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role    Role    @relation(fields: [roleId], references: [id], onDelete: Restrict)
 
   @@unique([acronymId, userId])
   @@index([userId])
   @@index([acronymId])
   @@map("acronym_membership")
+}
+
+model AcronymInvitation {
+  id        String    @id @default(cuid())
+  acronymId String
+  email     String
+  role      String
+  status    String    @default("pending")
+  expiresAt DateTime?
+  inviterId String
+  createdAt DateTime  @default(now())
+
+  acronym Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  inviter User    @relation(fields: [inviterId], references: [id], onDelete: Cascade)
+
+  @@index([acronymId])
+  @@index([email])
+  @@map("acronym_invitation")
 }
 
 model AcronymTeam {
@@ -287,11 +330,135 @@ model ExternalGroupMapping {
   role    Role          @relation(fields: [roleId], references: [id], onDelete: Restrict)
   acronym Acronym?      @relation(fields: [acronymId], references: [id], onDelete: Cascade)
 
+  @@unique([groupId, roleId, acronymId])
   @@index([groupId])
   @@index([roleId])
   @@index([acronymId])
-  @@unique([groupId, roleId, acronymId])
   @@map("external_group_mapping")
+}
+
+model Project {
+  id           String     @id @default(cuid())
+  acronymId    String
+  name         String
+  slug         String
+  description  String?
+  visibility   Visibility @default(INTERNAL)
+  repoUrl      String?
+  repoProvider String?
+  infra        Json?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  acronym      Acronym         @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  members      ProjectMember[]
+  applications Application[]
+
+  @@unique([acronymId, slug])
+  @@index([acronymId])
+  @@map("project")
+}
+
+model ProjectMember {
+  id        String   @id @default(cuid())
+  projectId String
+  userId    String
+  role      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([userId])
+  @@index([projectId])
+  @@map("project_member")
+}
+
+model Application {
+  id          String     @id @default(cuid())
+  projectId   String?
+  acronymId   String?
+  name        String
+  slug        String
+  description String?
+  visibility  Visibility @default(INTERNAL)
+  repoUrl     String?
+  tags        String[]
+  labels      Json? // Para armazenar labels chave-valor
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  project      Project?                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  acronym      Acronym?                 @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  apis         Api[]
+  environments ApplicationEnvironment[]
+
+  @@unique([projectId, slug])
+  @@unique([acronymId, slug])
+  @@index([projectId])
+  @@index([acronymId])
+  @@map("application")
+}
+
+model ApplicationEnvironment {
+  id               String          @id @default(cuid())
+  applicationId    String
+  environment      EnvironmentType
+  url              String?
+  ingressClassName String?
+  cpuRequest       String?
+  cpuLimit         String?
+  memoryRequest    String?
+  memoryLimit      String?
+  config           Json? // Para outras informações específicas
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@unique([applicationId, environment])
+  @@index([applicationId])
+  @@map("application_environment")
+}
+
+model Api {
+  id            String     @id @default(cuid())
+  applicationId String?
+  name          String
+  slug          String
+  description   String?
+  visibility    Visibility @default(INTERNAL)
+  protocol      String?
+  version       String?
+  specUrl       String? // Swagger/OpenAPI da aplicação
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  application Application?  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  exposures   ApiExposure[]
+
+  @@unique([applicationId, slug])
+  @@index([applicationId])
+  @@map("api")
+}
+
+model ApiExposure {
+  id             String           @id @default(cuid())
+  apiId          String
+  type           ApiExposureType
+  url            String // URL no Gateway
+  environment    EnvironmentType?
+  gatewayName    String?
+  gatewaySpecUrl String? // Swagger/Contrato exposto no Gateway
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  api Api @relation(fields: [apiId], references: [id], onDelete: Cascade)
+
+  @@index([apiId])
+  @@map("api_exposure")
 }
 
 model SustainabilityTeamMember {

@@ -73,21 +73,11 @@ export async function getUserAcronyms() {
         },
       ],
     },
-    include: {
-      sustainabilityTeam: true,
-      projectTeam: true,
-      memberships: {
-        where: { userId: session.user.id },
-        include: { role: true },
-      },
-      teams: {
-        include: {
-          members: {
-            where: { userId: session.user.id },
-            include: { role: true },
-          },
-        },
-      },
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      status: true,
     },
     orderBy: {
       code: "asc",
