@@ -30,12 +30,7 @@ export default async function AcronymPage({ params }: { params: Promise<{ code: 
     select: { id: true },
   })))
 
-  // Fallback de compatibilidade: enquanto existirem as equipes legadas sem vínculo ao `User`
-  const isMemberLegacy =
-    acronym.sustainabilityTeam.some(m => m.username === session?.user?.email || m.name === session?.user?.name) ||
-    acronym.projectTeam.some(m => m.username === session?.user?.email || m.name === session?.user?.name)
-
-  const isMember = isMemberByMembership || isMemberLegacy
+  const isMember = isMemberByMembership
 
   return <AcronymDetailView acronym={acronym as any} isAdmin={isAdmin} isMember={isMember} />
 }

@@ -74,7 +74,7 @@ export async function listCatalogAcronyms() {
     select: {
       acronym: { select: { id: true, code: true, name: true } },
     },
-    orderBy: { acronym: { code: "asc" } },
+    orderBy: { acronym: { code: "asc" } } as any,
   })
 
   return memberships.map((m) => m.acronym)
@@ -91,14 +91,14 @@ export async function listProjects(filters: ProjectFilters = {}) {
     if (membershipAcronymIds.length > 0) {
       visibilityFilters.push({
         visibility: "PRIVATE",
-        acronymId: { in: membershipAcronymIds },
+        acronyms: { some: { id: { in: membershipAcronymIds } } },
       })
     }
     where.OR = visibilityFilters
   }
 
   if (filters.acronymId) {
-    where.acronymId = filters.acronymId
+    where.acronyms = { some: { id: filters.acronymId } }
   }
 
   if (filters.search) {
@@ -114,7 +114,7 @@ export async function listProjects(filters: ProjectFilters = {}) {
 
   return prisma.project.findMany({
     where,
-    orderBy: [{ acronym: { code: "asc" } }, { name: "asc" }],
+    orderBy: [{ name: "asc" }],
     select: {
       id: true,
       name: true,
@@ -122,7 +122,7 @@ export async function listProjects(filters: ProjectFilters = {}) {
       visibility: true,
       repoUrl: true,
       repoProvider: true,
-      acronym: { select: { id: true, code: true, name: true } },
+      acronyms: { select: { id: true, code: true, name: true } },
     },
   })
 }
@@ -138,18 +138,26 @@ export async function listApplications(filters: ApplicationFilters = {}) {
     if (membershipAcronymIds.length > 0) {
       visibilityFilters.push({
         visibility: "PRIVATE",
-        project: { acronymId: { in: membershipAcronymIds } },
+        acronym: { id: { in: membershipAcronymIds } },
       })
     }
     where.OR = visibilityFilters
   }
 
   if (filters.acronymId) {
-    where.project = { acronymId: filters.acronymId }
+    where.acronym = { id: filters.acronymId }
   }
 
   if (filters.projectId) {
-    where.project = { ...(where.project ?? {}), id: filters.projectId }
+    const key = filters.projectId
+    where.projects = {
+      some: {
+        OR: [
+          { id: key },
+          { slug: key },
+        ],
+      },
+    }
   }
 
   if (filters.search) {
@@ -158,7 +166,7 @@ export async function listApplications(filters: ApplicationFilters = {}) {
         OR: [
           { name: { contains: filters.search, mode: "insensitive" } },
           { slug: { contains: filters.search, mode: "insensitive" } },
-          { project: { name: { contains: filters.search, mode: "insensitive" } } },
+          { projects: { some: { name: { contains: filters.search, mode: "insensitive" } } } },
         ],
       },
     ]
@@ -166,19 +174,22 @@ export async function listApplications(filters: ApplicationFilters = {}) {
 
   return prisma.application.findMany({
     where,
-    orderBy: [{ project: { acronym: { code: "asc" } } }, { name: "asc" }],
+    orderBy: [{ name: "asc" }],
     select: {
       id: true,
       name: true,
       slug: true,
       description: true,
       visibility: true,
-      project: {
+      acronym: {
+        select: { id: true, code: true, name: true },
+      },
+      projects: {
         select: {
           id: true,
           name: true,
           slug: true,
-          acronym: { select: { id: true, code: true, name: true } },
+          acronyms: { select: { id: true, code: true, name: true } },
         },
       },
       apis: {
@@ -221,13 +232,15 @@ export async function createProject(input: {
 
   const project = await prisma.project.create({
     data: {
-      acronymId: input.acronymId,
       name: input.name.trim(),
       slug,
       description: input.description?.trim() || null,
       visibility: normalizeVisibility(input.visibility),
       repoUrl: input.repoUrl?.trim() || null,
       repoProvider: input.repoProvider?.trim() || null,
+      acronyms: {
+        connect: { id: input.acronymId }
+      }
     },
   })
 
@@ -236,6 +249,7 @@ export async function createProject(input: {
 }
 
 export async function createApplication(input: {
+  acronymId: string
   projectId: string
   name: string
   slug?: string
@@ -249,23 +263,16 @@ export async function createApplication(input: {
     cpuLimit?: string
     memoryRequest?: string
     memoryLimit?: string
+    infraTargetId?: string
   }[]
 }) {
   const user = await getSessionUser()
   const isAdmin = (user as any)?.role === "admin"
 
-  const project = await prisma.project.findUnique({
-    where: { id: input.projectId },
-    select: { id: true, acronymId: true },
-  })
-  if (!project) {
-    throw new Error("Projeto não encontrado.")
-  }
-
-  if (!isAdmin) {
+  if (!isAdmin && input.acronymId) {
     await requireAcronymPermission({
       userId: user.id,
-      acronymId: project.acronymId,
+      acronymId: input.acronymId,
       anyOf: ["application.create"],
       actionLabel: "criar aplicações",
     })
@@ -276,15 +283,25 @@ export async function createApplication(input: {
     throw new Error("Slug inválido para a aplicação.")
   }
 
+  if (!input.acronymId) {
+    throw new Error("Selecione uma sigla válida para a aplicação.")
+  }
+
   const application = await prisma.application.create({
     data: {
-      projectId: project.id,
+      acronymId: input.acronymId,
       name: input.name.trim(),
       slug,
       description: input.description?.trim() || null,
       visibility: normalizeVisibility(input.visibility),
+      projects: input.projectId ? {
+        connect: { id: input.projectId }
+      } : undefined,
       environments: input.environments ? {
-        create: input.environments
+        create: input.environments.map(({ infraTargetId, ...rest }) => ({
+          ...rest,
+          infraTargetId: infraTargetId || null,
+        }))
       } : undefined
     },
   })
@@ -302,24 +319,61 @@ export async function getApplicationById(id: string) {
   const application = await prisma.application.findUnique({
     where: { id },
     include: {
-      project: {
+      acronym: true,
+      projects: {
         include: {
-          acronym: true
+          acronyms: true
         }
       },
-      environments: true
+      members: {
+        include: { user: true }
+      },
+      environments: {
+        include: { infraTarget: { include: { provider: true } } }
+      }
     }
   })
 
   if (!application) return null
 
   if (!isAdmin && application.visibility === "PRIVATE") {
-    if (!application.project?.acronymId || !membershipAcronymIds.includes(application.project.acronymId)) {
+    if (!application.acronymId || !membershipAcronymIds.includes(application.acronymId)) {
       throw new Error("Acesso negado")
     }
   }
 
   return application
+}
+
+export async function getApplicationByKey(key: string) {
+  // Tenta primeiro por slug (preferencial), cai para ID se não encontrar
+  const bySlug = await prisma.application.findFirst({
+    where: { slug: key },
+    include: {
+      acronym: true,
+      projects: { include: { acronyms: true } },
+      members: { include: { user: true } },
+      environments: {
+        include: { infraTarget: { include: { provider: true } } }
+      },
+    },
+  })
+  if (bySlug) {
+    const user = await getSessionUser()
+    const isAdmin = (user as any)?.role === "admin"
+    if (!isAdmin && bySlug.visibility === "PRIVATE") {
+      if (!bySlug.acronymId) {
+        throw new Error("Acesso negado: aplicação sem sigla.")
+      }
+      const membershipAcronymIds = await getMembershipAcronymIds(user.id)
+      if (!membershipAcronymIds.includes(bySlug.acronymId)) {
+        throw new Error("Acesso negado")
+      }
+    }
+    return bySlug
+  }
+
+  return getApplicationById(key)
 }
 
 export async function updateApplication(
@@ -338,6 +392,7 @@ export async function updateApplication(
       cpuLimit?: string
       memoryRequest?: string
       memoryLimit?: string
+      infraTargetId?: string
     }[]
   }
 ) {
@@ -346,16 +401,16 @@ export async function updateApplication(
 
   const application = await prisma.application.findUnique({
     where: { id },
-    include: { project: true },
+    include: { acronym: true },
   })
   if (!application) {
     throw new Error("Aplicação não encontrada.")
   }
 
-  if (!isAdmin) {
+  if (!isAdmin && application.acronymId) {
     await requireAcronymPermission({
       userId: user.id,
-      acronymId: application.project?.acronymId || "",
+      acronymId: application.acronymId,
       anyOf: ["application.edit"],
       actionLabel: "editar aplicações",
     })
@@ -369,14 +424,19 @@ export async function updateApplication(
   const updated = await prisma.application.update({
     where: { id },
     data: {
-      projectId: input.projectId,
       name: input.name.trim(),
       slug,
       description: input.description?.trim() || null,
       visibility: normalizeVisibility(input.visibility),
+      projects: input.projectId ? {
+        set: [{ id: input.projectId }]
+      } : { set: [] },
       environments: input.environments ? {
         deleteMany: {},
-        create: input.environments
+        create: input.environments.map(({ infraTargetId, ...rest }) => ({
+          ...rest,
+          infraTargetId: infraTargetId || null,
+        }))
       } : undefined
     },
   })
@@ -391,16 +451,16 @@ export async function deleteApplication(id: string) {
 
   const application = await prisma.application.findUnique({
     where: { id },
-    include: { project: true },
+    include: { acronym: true },
   })
   if (!application) {
     throw new Error("Aplicação não encontrada.")
   }
 
-  if (!isAdmin) {
+  if (!isAdmin && application.acronymId) {
     await requireAcronymPermission({
       userId: user.id,
-      acronymId: application.project?.acronymId || "",
+      acronymId: application.acronymId,
       anyOf: ["application.delete"],
       actionLabel: "excluir aplicações",
     })
@@ -413,82 +473,147 @@ export async function deleteApplication(id: string) {
   revalidatePath("/applications")
 }
 
-export async function updateProject(
-  id: string,
-  input: {
-    acronymId: string
-    name: string
-    slug?: string
-    description?: string
-    visibility?: string
-    repoUrl?: string
-    repoProvider?: string
-  }
-) {
+// Removed duplicate updateProject and deleteProject as they are managed in project-actions.ts
+
+
+export async function listApplicationsByAcronyms(params: { acronymIds: string[]; excludeProjectId?: string; query?: string }) {
   const user = await getSessionUser()
   const isAdmin = (user as any)?.role === "admin"
+  const membershipAcronymIds = isAdmin ? [] : await getMembershipAcronymIds(user.id)
 
-  const project = await prisma.project.findUnique({
-    where: { id },
-  })
-  if (!project) {
-    throw new Error("Projeto não encontrado.")
-  }
-
+  // If not admin, ensure user has membership in at least one of the requested acronyms
   if (!isAdmin) {
-    await requireAcronymPermission({
-      userId: user.id,
-      acronymId: project.acronymId,
-      anyOf: ["acronym.projects.edit", "project.edit"],
-      actionLabel: "editar projetos",
-    })
+    const hasAny = params.acronymIds.some((id) => membershipAcronymIds.includes(id))
+    if (!hasAny) {
+      throw new Error("Acesso negado: sem permissão nas siglas informadas.")
+    }
   }
 
-  const slug = slugify(input.slug?.trim() || input.name)
-  if (!slug) {
-    throw new Error("Slug inválido para o projeto.")
+  const where: any = {
+    acronym: {
+      id: { in: params.acronymIds }
+    }
   }
 
-  const updated = await prisma.project.update({
-    where: { id },
-    data: {
-      acronymId: input.acronymId,
-      name: input.name.trim(),
-      slug,
-      description: input.description?.trim() || null,
-      visibility: normalizeVisibility(input.visibility),
-      repoUrl: input.repoUrl?.trim() || null,
-      repoProvider: input.repoProvider?.trim() || null,
+  if (params.excludeProjectId) {
+    where.projects = { none: { id: params.excludeProjectId } }
+  }
+
+  if (params.query && params.query.trim()) {
+    const q = params.query.trim()
+    where.OR = [
+      { name: { contains: q, mode: "insensitive" } },
+      { slug: { contains: q, mode: "insensitive" } }
+    ]
+  }
+
+  const apps = await prisma.application.findMany({
+    where,
+    include: {
+      projects: {
+        select: { id: true, name: true, acronyms: true }
+      },
+      acronym: {
+        select: { id: true, code: true }
+      }
     },
+    orderBy: { name: "asc" }
   })
 
-  revalidatePath("/applications")
-  return updated
+  return apps.map((a) => ({
+    id: a.id,
+    name: a.name,
+    slug: a.slug,
+    visibility: a.visibility,
+    acronym: a.acronym,
+    projects: a.projects.map(p => ({
+      id: p.id,
+      name: p.name,
+      acronyms: p.acronyms || []
+    }))
+  }))
 }
 
-export async function deleteProject(id: string) {
+export async function associateApplicationToProject(input: { applicationId: string; projectId: string }) {
   const user = await getSessionUser()
   const isAdmin = (user as any)?.role === "admin"
 
-  const project = await prisma.project.findUnique({
-    where: { id },
+  const targetProject = await prisma.project.findUnique({
+    where: { id: input.projectId },
+    select: { id: true, acronyms: { select: { id: true } } }
   })
-  if (!project) {
-    throw new Error("Projeto não encontrado.")
+  if (!targetProject) {
+    throw new Error("Projeto destino não encontrado.")
   }
 
-  if (!isAdmin) {
+  const application = await prisma.application.findUnique({
+    where: { id: input.applicationId },
+    include: { acronym: true }
+  })
+  if (!application) {
+    throw new Error("Aplicação não encontrada.")
+  }
+
+  if (!isAdmin && application.acronymId) {
     await requireAcronymPermission({
       userId: user.id,
-      acronymId: project.acronymId,
-      anyOf: ["acronym.projects.delete", "project.delete"],
-      actionLabel: "excluir projetos",
+      acronymId: application.acronymId,
+      anyOf: ["application.edit", "application.create"],
+      actionLabel: "associar aplicações",
     })
   }
 
-  await prisma.project.delete({
-    where: { id },
+  await prisma.application.update({
+    where: { id: input.applicationId },
+    data: {
+      projects: {
+        connect: { id: input.projectId }
+      }
+    }
   })
 
   revalidatePath("/applications")
+  revalidatePath(`/projects/${input.projectId}`)
+}
+
+export async function disassociateApplicationFromProject(input: { applicationId: string; projectId: string }) {
+  const user = await getSessionUser()
+  const isAdmin = (user as any)?.role === "admin"
+
+  const application = await prisma.application.findUnique({
+    where: { id: input.applicationId },
+    include: {
+      acronym: true,
+      projects: { select: { id: true } }
+    }
+  })
+  if (!application) {
+    throw new Error("Aplicação não encontrada.")
+  }
+
+  const belongsToProject = application.projects.some(p => p.id === input.projectId)
+  if (!belongsToProject) {
+    throw new Error("A aplicação não pertence a este projeto.")
+  }
+
+  if (!isAdmin && application.acronymId) {
+    await requireAcronymPermission({
+      userId: user.id,
+      acronymId: application.acronymId,
+      anyOf: ["application.edit"],
+      actionLabel: "desassociar aplicações",
+    })
+  }
+
+  await prisma.application.update({
+    where: { id: input.applicationId },
+    data: {
+      projects: {
+        disconnect: { id: input.projectId }
+      }
+    }
+  })
+
+  revalidatePath("/applications")
+  revalidatePath(`/projects/${input.projectId}`)
 }

@@ -8,7 +8,6 @@ import {
   LayoutDashboard, 
   Layers, 
   Box, 
-  BrainCircuit, 
   BarChart3, 
   FileText, 
   Tag,
@@ -20,7 +19,8 @@ import {
   Plus,
   ChevronDown,
   ChevronRight,
-  FolderOpen
+  FolderOpen,
+  Server
 } from "lucide-react";
 
 export function NavItem({
@@ -104,8 +104,7 @@ export function SidebarNav() {
     pathname.startsWith("/acronym") ||
     pathname.startsWith("/projects") ||
     pathname.startsWith("/applications") ||
-    pathname.startsWith("/apis") ||
-    pathname.startsWith("/modelos-ia");
+    pathname.startsWith("/apis");
 
   // Em rotas administrativas, sempre exibir o menu admin (exceto durante impersonation).
   const shouldShowAdminMenu = !isImpersonated && (isAdminMode || pathname.startsWith("/admin"));
@@ -117,6 +116,15 @@ export function SidebarNav() {
         <NavItem icon={<Users size={20} />} label="Usuários" href="/admin/users" active={pathname === "/admin/users"} />
         <NavItem icon={<Lock size={20} />} label="Permissões" href="/admin/permissions" active={pathname === "/admin/permissions"} />
         <NavItem icon={<Database size={20} />} label="Logs do Sistema" href="/admin/logs" active={pathname === "/admin/logs"} />
+        <NavGroup
+          icon={<Server size={20} />}
+          label="Infraestrutura"
+          active={pathname.startsWith("/admin/infra")}
+          initialOpen={pathname.startsWith("/admin/infra")}
+        >
+          <NavItem icon={<Server size={16} />} label="Targets" href="/admin/infra" active={pathname === "/admin/infra"} isSubItem />
+          <NavItem icon={<Server size={16} />} label="Providers" href="/admin/infra/providers" active={pathname === "/admin/infra/providers"} isSubItem />
+        </NavGroup>
         <NavItem icon={<Settings size={20} />} label="Configurações Globais" href="/admin/settings" active={pathname === "/admin/settings"} />
       </nav>
     );
@@ -137,7 +145,6 @@ export function SidebarNav() {
         <NavItem icon={<FolderOpen size={16} />} label="Projetos" href="/projects" active={pathname.startsWith("/projects")} isSubItem />
         <NavItem icon={<Box size={16} />} label="Aplicações" href="/applications" active={pathname.startsWith("/applications")} isSubItem />
         <NavItem icon={<Layers size={16} />} label="Catálogo de APIs" href="/apis" active={pathname.startsWith("/apis")} isSubItem />
-        <NavItem icon={<BrainCircuit size={16} />} label="Modelos de IA" isSubItem />
       </NavGroup>
 
       <NavItem icon={<BarChart3 size={20} />} label="Observabilidade" />

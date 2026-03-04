@@ -1,10 +1,14 @@
 import { ApiCatalog } from "./_components/api-catalog"
 import { Toaster } from "@/components/ui/sonner"
+import { listCatalogAcronyms, listApis } from "./_actions/api-actions"
 
-export default function ApisPage() {
+export default async function ApisPage() {
+  const acronyms = await listCatalogAcronyms()
+  const initialApis = await listApis({ acronymId: null, applicationId: null, search: null })
+
   return (
     <>
-      <ApiCatalog />
+      <ApiCatalog initialAcronyms={acronyms} initialApis={initialApis} />
       <Toaster />
     </>
   )

@@ -1,14 +1,13 @@
 
 import { 
   Search, 
-  BrainCircuit, 
   UserRoundSearch
 } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { getAcronymsStats } from "@/app/(protected)/acronym/_actions/acronym-actions";
 import { DraggableDashboard } from "./_components/draggable-dashboard";
-import { getDashboardConfig, getUserAcronyms } from "./_actions/dashboard-actions";
+import { getDashboardConfig, getUserAcronyms, getDashboardCounts } from "./_actions/dashboard-actions";
 import { ResourceWizard } from "./_components/resource-wizard";
 
 export default async function DashboardPage({
@@ -21,6 +20,7 @@ export default async function DashboardPage({
   });
   
   const stats = await getAcronymsStats();
+  const counts = await getDashboardCounts();
   const dashboardConfig = await getDashboardConfig();
   const userAcronyms = await getUserAcronyms();
   
@@ -62,38 +62,7 @@ export default async function DashboardPage({
         </div>
       </section>
 
-      <DraggableDashboard stats={stats} userAcronyms={userAcronyms} initialConfig={dashboardConfig} />
-
-      {/* Laboratório de IA */}
-      <section className="rounded-xl border border-border bg-card overflow-hidden p-6 flex flex-col md:flex-row items-center gap-8 shadow-sm">
-        <div className="w-full md:w-1/3 aspect-video rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center border border-border">
-           {/* Placeholder para a imagem da rede neural */}
-           <div className="relative">
-              <div className="absolute inset-0 bg-primary/20 blur-[40px]" />
-              <BrainCircuit className="relative z-10 text-primary" size={64} />
-           </div>
-        </div>
-        
-        <div className="flex-1 space-y-4">
-          <div className="flex items-center gap-3">
-             <div className="p-2 rounded bg-primary/10 text-primary">
-                <BrainCircuit size={20} />
-             </div>
-             <h3 className="text-xl font-semibold text-foreground">Laboratório de IA & Modelos</h3>
-          </div>
-          <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl">
-            Acesse modelos de linguagem pré-treinados, inicie novos treinamentos e integre inteligência artificial aos seus produtos financeiros com segurança e conformidade.
-          </p>
-          <div className="flex items-center gap-6 pt-2">
-            <button className="px-4 py-2 rounded-lg bg-card border border-border text-sm font-medium hover:bg-muted transition-colors text-foreground shadow-sm">
-              Catálogo de Modelos
-            </button>
-            <button className="text-sm text-primary hover:underline font-medium">
-              Ver Documentação
-            </button>
-          </div>
-        </div>
-      </section>
+      <DraggableDashboard stats={stats} counts={counts} userAcronyms={userAcronyms} initialConfig={dashboardConfig} />
     </div>
   );
 }

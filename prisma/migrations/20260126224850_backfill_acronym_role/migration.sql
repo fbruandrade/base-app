@@ -1,3 +1,6 @@
+-- Add role column before backfilling
+ALTER TABLE "acronym_membership" ADD COLUMN IF NOT EXISTS "role" TEXT NOT NULL DEFAULT 'developer';
+
 -- Backfill acronym role from legacy roleId and remove legacy column
 UPDATE "acronym_membership" m
 SET "role" = r."key"

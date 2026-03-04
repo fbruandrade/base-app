@@ -73,7 +73,7 @@ export async function listCatalogAcronyms() {
     select: {
       acronym: { select: { id: true, code: true, name: true } },
     },
-    orderBy: { acronym: { code: "asc" } },
+    orderBy: { acronym: { code: "asc" } } as any,
   })
 
   return memberships.map((m) => m.acronym)
@@ -90,28 +90,25 @@ export async function listApplicationsForApi(filters: ApplicationFilters = {}) {
     if (membershipAcronymIds.length > 0) {
       visibilityFilters.push({
         visibility: "PRIVATE",
-        project: { acronymId: { in: membershipAcronymIds } },
+        acronym: { id: { in: membershipAcronymIds } },
       })
     }
     where.OR = visibilityFilters
   }
 
   if (filters.acronymId) {
-    where.project = { acronymId: filters.acronymId }
+    where.acronym = { id: filters.acronymId }
   }
 
   return prisma.application.findMany({
     where,
-    orderBy: [{ project: { acronym: { code: "asc" } } }, { name: "asc" }],
+    orderBy: [{ name: "asc" }],
     select: {
       id: true,
       name: true,
       slug: true,
-      project: {
-        select: {
-          id: true,
-          acronym: { select: { id: true, code: true, name: true } },
-        },
+      acronym: {
+        select: { id: true, code: true, name: true },
       },
     },
   })
@@ -128,14 +125,14 @@ export async function listApis(filters: ApiFilters = {}) {
     if (membershipAcronymIds.length > 0) {
       visibilityFilters.push({
         visibility: "PRIVATE",
-        application: { project: { acronymId: { in: membershipAcronymIds } } },
+        application: { acronym: { id: { in: membershipAcronymIds } } },
       })
     }
     where.OR = visibilityFilters
   }
 
   if (filters.acronymId) {
-    where.application = { project: { acronymId: filters.acronymId } }
+    where.application = { acronym: { id: filters.acronymId } }
   }
 
   if (filters.applicationId) {
@@ -154,9 +151,9 @@ export async function listApis(filters: ApiFilters = {}) {
     ]
   }
 
-  return prisma.api.findMany({
+  const apis = await prisma.api.findMany({
     where,
-    orderBy: [{ application: { project: { acronym: { code: "asc" } } } }, { name: "asc" }],
+    orderBy: [{ name: "asc" }],
     select: {
       id: true,
       name: true,
@@ -170,10 +167,8 @@ export async function listApis(filters: ApiFilters = {}) {
         select: {
           id: true,
           name: true,
-          project: {
-            select: {
-              acronym: { select: { id: true, code: true, name: true } },
-            },
+          acronym: {
+            select: { id: true, code: true, name: true },
           },
         },
       },
@@ -184,9 +179,26 @@ export async function listApis(filters: ApiFilters = {}) {
           url: true,
           environment: true,
           gatewayName: true,
+          gatewaySpecUrl: true,
         },
       },
     },
+  })
+
+  // Lógica de "última camada": se tem Gateway, mostrar somente Gateway; senão, mostrar direto
+  return apis.map(api => {
+    const hasGateway = api.exposures.some(e => e.type === "GATEWAY")
+    const effectiveExposures = hasGateway
+      ? api.exposures.filter(e => e.type === "GATEWAY")
+      : api.exposures
+    const effectiveSpecUrl = hasGateway
+      ? (api.exposures.find(e => e.type === "GATEWAY")?.gatewaySpecUrl || api.specUrl)
+      : api.specUrl
+    return {
+      ...api,
+      specUrl: effectiveSpecUrl,
+      exposures: effectiveExposures,
+    }
   })
 }
 
@@ -213,20 +225,17 @@ export async function createApi(input: {
     where: { id: input.applicationId },
     select: {
       id: true,
-      project: { select: { acronymId: true } },
+      acronymId: true,
     },
   })
   if (!application) {
     throw new Error("Aplicação não encontrada.")
   }
 
-  if (!isAdmin) {
-    if (!application.project) {
-       throw new Error("Aplicação não está vinculada a um projeto/sigla.")
-    }
+  if (!isAdmin && application.acronymId) {
     await requireAcronymPermission({
       userId: user.id,
-      acronymId: application.project.acronymId,
+      acronymId: application.acronymId,
       anyOf: ["api.create"],
       actionLabel: "criar APIs",
     })

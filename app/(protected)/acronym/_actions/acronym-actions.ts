@@ -41,10 +41,6 @@ async function requireAcronymEdit(acronymId: string) {
 
 export async function getAcronyms() {
   return await prisma.acronym.findMany({
-    include: {
-      sustainabilityTeam: true,
-      projectTeam: true,
-    },
     orderBy: {
       code: 'asc'
     }
@@ -79,8 +75,6 @@ export type AcronymUpdateData = {
   platform?: string;
   family?: string;
   functionalities?: string;
-  sustainabilityTeam: { username: string; name: string; phone?: string }[];
-  projectTeam: { username: string; name: string; phone?: string }[];
 };
 
 export async function createAcronym(data: AcronymUpdateData) {
@@ -102,17 +96,7 @@ export async function createAcronym(data: AcronymUpdateData) {
       platform: data.platform,
       family: data.family,
       functionalities: data.functionalities,
-      sustainabilityTeam: {
-        create: data.sustainabilityTeam,
-      },
-      projectTeam: {
-        create: data.projectTeam,
-      },
     },
-    include: {
-      sustainabilityTeam: true,
-      projectTeam: true,
-    }
   })
   revalidatePath('/acronym')
   return acronym
@@ -120,67 +104,41 @@ export async function createAcronym(data: AcronymUpdateData) {
 
 export async function updateAcronym(id: string, data: AcronymUpdateData) {
   await requireAcronymEdit(id)
-  // Deletar membros antigos e criar novos para simplificar
-  await prisma.$transaction([
-    prisma.sustainabilityTeamMember.deleteMany({ where: { acronymId: id } }),
-    prisma.projectTeamMember.deleteMany({ where: { acronymId: id } }),
-    prisma.acronym.update({
-      where: { id },
-      data: {
-        code: data.code.toUpperCase(),
-        name: data.name,
-        identifier: data.identifier,
-        description: data.description,
-        status: data.status,
-        impact: data.impact,
-        categorization: data.categorization,
-        organization: data.organization,
-        type: data.type,
-        origin: data.origin,
-        implementationDate: data.implementationDate,
-        company: data.company,
-        platform: data.platform,
-        family: data.family,
-        functionalities: data.functionalities,
-        sustainabilityTeam: {
-          create: data.sustainabilityTeam,
-        },
-        projectTeam: {
-          create: data.projectTeam,
-        },
-      }
-    })
-  ])
   
-  const updatedAcronym = await prisma.acronym.findUnique({
+  const updatedAcronym = await prisma.acronym.update({
     where: { id },
-    include: {
-      sustainabilityTeam: true,
-      projectTeam: true,
-    }
+    data: {
+      code: data.code.toUpperCase(),
+      name: data.name,
+      identifier: data.identifier,
+      description: data.description,
+      status: data.status,
+      impact: data.impact,
+      categorization: data.categorization,
+      organization: data.organization,
+      type: data.type,
+      origin: data.origin,
+      implementationDate: data.implementationDate,
+      company: data.company,
+      platform: data.platform,
+      family: data.family,
+      functionalities: data.functionalities,
+    },
   })
 
   revalidatePath('/acronym')
-  return updatedAcronym!
+  return updatedAcronym
 }
 
 export async function getAcronymById(id: string) {
   return await prisma.acronym.findUnique({
     where: { id },
-    include: {
-      sustainabilityTeam: true,
-      projectTeam: true,
-    }
   })
 }
 
 export async function getAcronymByCode(code: string) {
   return await prisma.acronym.findUnique({
     where: { code: code.toUpperCase() },
-    include: {
-      sustainabilityTeam: true,
-      projectTeam: true,
-    }
   })
 }
 

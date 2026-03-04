@@ -37,6 +37,7 @@ import {
   listCatalogAcronyms,
   listProjects,
 } from "../_actions/application-actions"
+import { getInfraTargetsForSelect } from "../../admin/infra/_actions/infra-target-actions"
 
 const environmentSchema = z.object({
   environment: z.nativeEnum(EnvironmentType),
@@ -46,6 +47,7 @@ const environmentSchema = z.object({
   cpuLimit: z.string().optional(),
   memoryRequest: z.string().optional(),
   memoryLimit: z.string().optional(),
+  infraTargetId: z.string().optional(),
 })
 
 const applicationSchema = z.object({
@@ -63,19 +65,31 @@ type ApplicationFormValues = z.infer<typeof applicationSchema>
 interface ApplicationFormProps {
   initialData?: any
   isEditing?: boolean
+  fixedProjectId?: string
+  fixedAcronyms?: { id: string; code: string; name: string }[]
+  onSuccess?: () => void
+  onCancel?: () => void
 }
 
-export function ApplicationForm({ initialData, isEditing = false }: ApplicationFormProps) {
+export function ApplicationForm({ 
+  initialData, 
+  isEditing = false, 
+  fixedProjectId, 
+  fixedAcronyms,
+  onSuccess,
+  onCancel
+}: ApplicationFormProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [acronyms, setAcronyms] = useState<{ id: string; code: string; name: string }[]>([])
   const [projects, setProjects] = useState<{ id: string; name: string }[]>([])
+  const [infraTargets, setInfraTargets] = useState<Awaited<ReturnType<typeof getInfraTargetsForSelect>>>([])
 
   const form = useForm<ApplicationFormValues>({
     resolver: zodResolver(applicationSchema),
     defaultValues: initialData || {
-      acronymId: "",
-      projectId: "",
+      acronymId: fixedAcronyms && fixedAcronyms.length === 1 ? fixedAcronyms[0].id : "",
+      projectId: fixedProjectId || "",
       name: "",
       slug: "",
       description: "",
@@ -93,6 +107,10 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
 
   useEffect(() => {
     async function loadAcronyms() {
+      if (fixedAcronyms) {
+        setAcronyms(fixedAcronyms)
+        return
+      }
       try {
         const data = await listCatalogAcronyms()
         setAcronyms(data)
@@ -101,10 +119,14 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
       }
     }
     loadAcronyms()
-  }, [])
+  }, [fixedAcronyms])
 
   useEffect(() => {
     async function loadProjects() {
+      if (fixedProjectId) {
+        // Se o projeto é fixo, não precisamos carregar a lista de projetos do acrônimo
+        return
+      }
       if (!selectedAcronymId) {
         setProjects([])
         return
@@ -112,12 +134,33 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
       try {
         const data = await listProjects({ acronymId: selectedAcronymId })
         setProjects(data)
+        
+        // Se estamos editando e o projectId atual não está na lista (raro, mas possível),
+        // ou se o formulário acabou de ser resetado/carregado, garantimos que o valor do form
+        // seja mantido se for válido. O Radix/Shadcn Select às vezes precisa que a lista
+        // esteja disponível para mostrar o label correto.
+        const currentProjectId = form.getValues("projectId")
+        if (currentProjectId && !data.find(p => p.id === currentProjectId)) {
+           // Opcional: buscar o projeto individualmente se necessário
+        }
       } catch (error) {
         toast.error("Erro ao carregar projetos")
       }
     }
     loadProjects()
-  }, [selectedAcronymId])
+  }, [selectedAcronymId, fixedProjectId, form])
+
+  useEffect(() => {
+    async function loadInfraTargets() {
+      try {
+        const data = await getInfraTargetsForSelect()
+        setInfraTargets(data)
+      } catch {
+        // silently ignore — infra targets are optional
+      }
+    }
+    loadInfraTargets()
+  }, [])
 
   async function onSubmit(data: ApplicationFormValues) {
     setLoading(true)
@@ -129,8 +172,13 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
         await createApplication(data as any)
         toast.success("Aplicação criada com sucesso")
       }
-      router.push("/applications")
-      router.refresh()
+      
+      if (onSuccess) {
+        onSuccess()
+      } else {
+        router.push("/applications")
+        router.refresh()
+      }
     } catch (error: any) {
       toast.error(error.message || "Erro ao salvar aplicação")
     } finally {
@@ -148,59 +196,90 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
               <CardDescription>Defina a hierarquia e identificação da aplicação.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="acronymId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Sigla</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione a sigla" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {acronyms.map((acronym) => (
-                          <SelectItem key={acronym.id} value={acronym.id}>
-                            {acronym.code} - {acronym.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {!fixedAcronyms && (
+                <FormField
+                  control={form.control}
+                  name="acronymId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Sigla</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecione a sigla" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {acronyms.map((acronym) => (
+                            <SelectItem key={acronym.id} value={acronym.id}>
+                              {acronym.code} - {acronym.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
-              <FormField
-                control={form.control}
-                name="projectId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Projeto</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      disabled={!selectedAcronymId}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione o projeto" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {projects.map((project) => (
-                          <SelectItem key={project.id} value={project.id}>
-                            {project.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {fixedAcronyms && fixedAcronyms.length > 1 && (
+                <FormField
+                  control={form.control}
+                  name="acronymId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Sigla</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecione a sigla" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {fixedAcronyms.map((acronym) => (
+                            <SelectItem key={acronym.id} value={acronym.id}>
+                              {acronym.code} - {acronym.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
+              {!fixedProjectId && (
+                <FormField
+                  control={form.control}
+                  name="projectId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Projeto</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                        disabled={!selectedAcronymId}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecione o projeto" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {projects.map((project) => (
+                            <SelectItem key={project.id} value={project.id}>
+                              {project.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <FormField
                 control={form.control}
@@ -346,6 +425,36 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
                     )}
                   />
                 </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <FormField
+                    control={form.control}
+                    name={`environments.${index}.infraTargetId`}
+                    render={({ field }) => (
+                      <FormItem className="md:col-span-3">
+                        <FormLabel>Infraestrutura</FormLabel>
+                        <Select
+                          onValueChange={(v) => field.onChange(v === "__none__" ? "" : v)}
+                          value={field.value || "__none__"}
+                        >
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Selecione o target (opcional)" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="__none__">Nenhum</SelectItem>
+                            {infraTargets.map((t) => (
+                              <SelectItem key={t.id} value={t.id}>
+                                {t.provider.name} — {t.name}{t.region ? ` (${t.region})` : ""}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <FormField
                     control={form.control}
@@ -412,7 +521,12 @@ export function ApplicationForm({ initialData, isEditing = false }: ApplicationF
         </Card>
 
         <div className="flex justify-end gap-4">
-          <Button type="button" variant="outline" onClick={() => router.back()}>
+          <Button 
+            type="button" 
+            variant="outline" 
+            onClick={onCancel ? onCancel : () => router.back()}
+            disabled={loading}
+          >
             Cancelar
           </Button>
           <Button type="submit" disabled={loading}>

@@ -269,7 +269,7 @@ export function ApplicationCatalog() {
                 <TableRow>
                   <TableHead>Aplicação</TableHead>
                   <TableHead>Sigla</TableHead>
-                  <TableHead>Projeto</TableHead>
+                  <TableHead>Projetos</TableHead>
                   <TableHead>Visibilidade</TableHead>
                   <TableHead className="text-right">APIs</TableHead>
                   <TableHead className="w-20"></TableHead>
@@ -307,9 +307,13 @@ export function ApplicationCatalog() {
                           </div>
                         </TableCell>
                         <TableCell className="font-semibold text-primary">
-                          {app.project?.acronym?.code || "-"}
+                          {app.acronym?.code || "-"}
                         </TableCell>
-                        <TableCell>{app.project?.name || "-"}</TableCell>
+                        <TableCell>
+                          {app.projects && app.projects.length > 0
+                            ? app.projects.map((p: any) => p.name).join(", ")
+                            : "-"}
+                        </TableCell>
                         <TableCell>
                           <Badge variant={app.visibility === "PRIVATE" ? "destructive" : "secondary"}>
                             {getVisibilityLabel(app.visibility)}
@@ -329,7 +333,7 @@ export function ApplicationCatalog() {
                               size="icon"
                               asChild
                             >
-                              <Link href={`/applications/${app.id}/edit`}>
+                              <Link href={`/applications/${app.slug}/edit`}>
                                 <Pencil size={16} className="text-muted-foreground" />
                               </Link>
                             </Button>

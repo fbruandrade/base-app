@@ -42,36 +42,13 @@ export async function getUserAcronyms() {
 
   if (!session?.user) return [];
 
-  // Novo modelo: memberships reais por sigla.
-  // Mantemos fallback para as equipes legadas enquanto a migração não estiver completa.
-  const userEmail = session.user.email;
-  const userName = session.user.name;
-
   return await prisma.acronym.findMany({
     where: {
-      OR: [
-        {
-          memberships: {
-            some: {
-              userId: session.user.id,
-            },
-          },
+      memberships: {
+        some: {
+          userId: session.user.id,
         },
-        {
-          sustainabilityTeam: {
-            some: {
-              OR: [{ username: userEmail }, { name: userName }],
-            },
-          },
-        },
-        {
-          projectTeam: {
-            some: {
-              OR: [{ username: userEmail }, { name: userName }],
-            },
-          },
-        },
-      ],
+      },
     },
     select: {
       id: true,
@@ -83,4 +60,76 @@ export async function getUserAcronyms() {
       code: "asc",
     },
   });
+}
+
+export async function getDashboardCounts() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session?.user) return { projects: 0, applications: 0, apisActive: 0 };
+
+  const user = session.user as any;
+  const isAdmin = user?.role === "admin";
+
+  // Buscar IDs de siglas das quais o usuário é membro (para visibilidade PRIVATE)
+  const membershipAcronymIds = isAdmin
+    ? []
+    : (
+        await prisma.acronymMembership.findMany({
+          where: { userId: session.user.id },
+          select: { acronymId: true },
+        })
+      ).map((m) => m.acronymId);
+
+  // Filtro de visibilidade comum
+  const visibilityOr = isAdmin
+    ? undefined
+    : [
+        { visibility: "INTERNAL" as const },
+        membershipAcronymIds.length > 0
+          ? { visibility: "PRIVATE" as const }
+          : null,
+      ].filter(Boolean) as any[];
+
+  // Projetos: INTERNAL ou PRIVATE da(s) sigla(s) do usuário
+  const projectsWhere: any = {};
+  if (visibilityOr) {
+    projectsWhere.OR = visibilityOr.map((v: any) =>
+      v.visibility === "PRIVATE"
+        ? { visibility: "PRIVATE", acronyms: { some: { id: { in: membershipAcronymIds } } } }
+        : v
+    );
+  }
+  const projects = await prisma.project.count({ where: projectsWhere });
+
+  // Aplicações: INTERNAL ou PRIVATE com projeto pertencente às siglas do usuário
+  const applicationsWhere: any = {};
+  if (!isAdmin) {
+    const appVisibility: any[] = [{ visibility: "INTERNAL" }];
+    if (membershipAcronymIds.length > 0) {
+      appVisibility.push({
+        visibility: "PRIVATE",
+        acronym: { id: { in: membershipAcronymIds } },
+      });
+    }
+    applicationsWhere.OR = appVisibility;
+  }
+  const applications = await prisma.application.count({ where: applicationsWhere });
+
+  // APIs ativas: consideramos "ativas" as que possuem pelo menos uma exposição (ApiExposure)
+  const apisWhere: any = { exposures: { some: {} } };
+  if (!isAdmin) {
+    const apiVisibility: any[] = [{ visibility: "INTERNAL" }];
+    if (membershipAcronymIds.length > 0) {
+      apiVisibility.push({
+        visibility: "PRIVATE",
+        application: { acronym: { id: { in: membershipAcronymIds } } },
+      });
+    }
+    apisWhere.OR = apiVisibility;
+  }
+  const apisActive = await prisma.api.count({ where: apisWhere });
+
+  return { projects, applications, apisActive };
 }

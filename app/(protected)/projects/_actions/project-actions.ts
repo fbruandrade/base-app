@@ -4,7 +4,8 @@ import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
-import { Visibility } from "@prisma/client"
+import { Visibility, ProjectMemberRole } from "@prisma/client"
+import { slugify } from "@/lib/slug"
 
 async function checkAdmin() {
   const session = await auth.api.getSession({
@@ -20,7 +21,7 @@ async function checkAdmin() {
 export async function getProjects() {
   return await prisma.project.findMany({
     include: {
-      acronym: true,
+      acronyms: true,
       _count: {
         select: {
           members: true,
@@ -36,28 +37,48 @@ export async function getProjects() {
 
 export type ProjectInputData = {
   name: string
-  slug: string
+  slug?: string
   description?: string
-  acronymId: string
+  acronymIds: string[]
   visibility: Visibility
+  status?: string
   repoUrl?: string
   repoProvider?: string
   infra?: any
+  itResponsibleIds?: string[]
+  businessResponsibleIds?: string[]
 }
 
 export async function createProject(data: ProjectInputData) {
   await checkAdmin()
   
+  const finalSlug = data.slug || slugify(data.name)
+  
+  const memberCreates = [
+    ...(data.itResponsibleIds || []).map(userId => ({
+      userId,
+      role: ProjectMemberRole.IT_RESPONSIBLE,
+    })),
+    ...(data.businessResponsibleIds || []).map(userId => ({
+      userId,
+      role: ProjectMemberRole.BUSINESS_RESPONSIBLE,
+    })),
+  ]
+  
   const project = await prisma.project.create({
     data: {
       name: data.name,
-      slug: data.slug,
-      description: data.description,
-      acronymId: data.acronymId,
+      slug: finalSlug,
+      description: data.description?.trim() || null,
       visibility: data.visibility,
-      repoUrl: data.repoUrl,
-      repoProvider: data.repoProvider,
+      status: data.status || "Ativo",
+      repoUrl: data.repoUrl?.trim() || null,
+      repoProvider: data.repoProvider?.trim() || null,
       infra: data.infra,
+      acronyms: {
+        connect: data.acronymIds.map(id => ({ id }))
+      },
+      members: memberCreates.length > 0 ? { create: memberCreates } : undefined,
     }
   })
   
@@ -66,42 +87,77 @@ export async function createProject(data: ProjectInputData) {
 }
 
 export async function updateProject(id: string, data: ProjectInputData) {
-  await checkAdmin() // Por enquanto, restringindo a admin. Poderia ser expandido para membros do projeto/sigla.
+  await checkAdmin()
+  
+  const finalSlug = data.slug || slugify(data.name)
+  
+  const memberCreates = [
+    ...(data.itResponsibleIds || []).map(userId => ({
+      userId,
+      role: ProjectMemberRole.IT_RESPONSIBLE,
+    })),
+    ...(data.businessResponsibleIds || []).map(userId => ({
+      userId,
+      role: ProjectMemberRole.BUSINESS_RESPONSIBLE,
+    })),
+  ]
   
   const project = await prisma.project.update({
     where: { id },
     data: {
-      name: data.name,
-      slug: data.slug,
-      description: data.description,
-      acronymId: data.acronymId,
+      name: data.name.trim(),
+      slug: finalSlug,
+      description: data.description?.trim() || null,
       visibility: data.visibility,
-      repoUrl: data.repoUrl,
-      repoProvider: data.repoProvider,
+      status: data.status || "Ativo",
+      repoUrl: data.repoUrl?.trim() || null,
+      repoProvider: data.repoProvider?.trim() || null,
       infra: data.infra,
-    }
-  })
-  
-  revalidatePath('/projects')
-  return project
-}
-
-export async function getProjectBySlug(acronymId: string, slug: string) {
-  return await prisma.project.findUnique({
-    where: {
-      acronymId_slug: {
-        acronymId,
-        slug
-      }
+      acronyms: {
+        set: data.acronymIds.map(id => ({ id }))
+      },
+      members: {
+        deleteMany: {},
+        create: memberCreates,
+      },
     },
     include: {
-      acronym: true,
+      acronyms: true,
       members: {
         include: {
           user: true
         }
       },
-      applications: true
+      applications: {
+        include: {
+          acronym: true
+        }
+      }
+    }
+  })
+  
+  revalidatePath('/projects')
+  revalidatePath(`/projects/${id}`)
+  return project
+}
+
+export async function getProjectBySlug(slug: string) {
+  return await prisma.project.findUnique({
+    where: {
+      slug
+    },
+    include: {
+      acronyms: true,
+      members: {
+        include: {
+          user: true
+        }
+      },
+      applications: {
+        include: {
+          acronym: true
+        }
+      }
     }
   })
 }
@@ -120,13 +176,17 @@ export async function getProjectById(id: string) {
   return await prisma.project.findUnique({
     where: { id },
     include: {
-      acronym: true,
+      acronyms: true,
       members: {
         include: {
           user: true
         }
       },
-      applications: true
+      applications: {
+        include: {
+          acronym: true
+        }
+      }
     }
   })
 }

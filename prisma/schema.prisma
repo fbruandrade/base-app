@@ -25,6 +25,11 @@ enum EnvironmentType {
   PROD
 }
 
+enum ProjectMemberRole {
+  IT_RESPONSIBLE
+  BUSINESS_RESPONSIBLE
+}
+
 model User {
   id               String      @id
   name             String
@@ -49,6 +54,7 @@ model User {
   acronymTeamMembers     AcronymTeamMember[]
   globalTeamMembers      GlobalTeamMember[]
   projectMemberships     ProjectMember[]
+  applicationMemberships ApplicationMember[]
   acronymInvitationsSent AcronymInvitation[]
 
   @@map("user")
@@ -169,14 +175,14 @@ model TwoFactor {
 }
 
 model Acronym {
-  id                 String                     @id @default(cuid())
-  code               String                     @unique
+  id                 String              @id @default(cuid())
+  code               String              @unique
   name               String
   description        String?
   logo               String?
   metadata           String?
-  createdAt          DateTime                   @default(now())
-  updatedAt          DateTime                   @updatedAt
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
   categorization     String?
   company            String?
   family             String?
@@ -184,21 +190,18 @@ model Acronym {
   identifier         String?
   impact             String?
   implementationDate DateTime?
-  inclusionDate      DateTime?                  @default(now())
+  inclusionDate      DateTime?           @default(now())
   organization       String?
   origin             String?
   platform           String?
   status             String?
   type               String?
-  projectTeam        ProjectTeamMember[]
-  sustainabilityTeam SustainabilityTeamMember[]
-
   // novo modelo
-  memberships  AcronymMembership[]
-  teams        AcronymTeam[]
-  projects     Project[]
-  invitations  AcronymInvitation[]
-  applications Application[]
+  memberships        AcronymMembership[]
+  teams              AcronymTeam[]
+  projects           Project[]
+  invitations        AcronymInvitation[]
+  applications       Application[]
 
   groupMappings ExternalGroupMapping[]
 
@@ -339,38 +342,36 @@ model ExternalGroupMapping {
 
 model Project {
   id           String     @id @default(cuid())
-  acronymId    String
   name         String
-  slug         String
+  slug         String     @unique
   description  String?
   visibility   Visibility @default(INTERNAL)
   repoUrl      String?
   repoProvider String?
+  status       String?    @default("Ativo")
   infra        Json?
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
-  acronym      Acronym         @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  acronyms     Acronym[]
   members      ProjectMember[]
   applications Application[]
 
-  @@unique([acronymId, slug])
-  @@index([acronymId])
   @@map("project")
 }
 
 model ProjectMember {
-  id        String   @id @default(cuid())
+  id        String            @id @default(cuid())
   projectId String
   userId    String
-  role      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  role      ProjectMemberRole
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
 
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([projectId, userId])
+  @@unique([projectId, userId, role])
   @@index([userId])
   @@index([projectId])
   @@map("project_member")
@@ -378,10 +379,9 @@ model ProjectMember {
 
 model Application {
   id          String     @id @default(cuid())
-  projectId   String?
   acronymId   String?
   name        String
-  slug        String
+  slug        String     @unique
   description String?
   visibility  Visibility @default(INTERNAL)
   repoUrl     String?
@@ -390,16 +390,31 @@ model Application {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
-  project      Project?                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
   acronym      Acronym?                 @relation(fields: [acronymId], references: [id], onDelete: Cascade)
+  projects     Project[]
+  members      ApplicationMember[]
   apis         Api[]
   environments ApplicationEnvironment[]
 
-  @@unique([projectId, slug])
-  @@unique([acronymId, slug])
-  @@index([projectId])
   @@index([acronymId])
   @@map("application")
+}
+
+model ApplicationMember {
+  id            String   @id @default(cuid())
+  applicationId String
+  userId        String
+  role          String   @default("member")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([applicationId, userId])
+  @@index([userId])
+  @@index([applicationId])
+  @@map("application_member")
 }
 
 model ApplicationEnvironment {
@@ -413,14 +428,53 @@ model ApplicationEnvironment {
   memoryRequest    String?
   memoryLimit      String?
   config           Json? // Para outras informações específicas
+  infraTargetId    String?
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
 
-  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  application Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  infraTarget InfraTarget? @relation(fields: [infraTargetId], references: [id], onDelete: SetNull)
 
   @@unique([applicationId, environment])
   @@index([applicationId])
+  @@index([infraTargetId])
   @@map("application_environment")
+}
+
+model InfraProvider {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  icon        String?
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  targets InfraTarget[]
+
+  @@map("infra_provider")
+}
+
+model InfraTarget {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  providerId   String
+  description  String?
+  region       String?
+  cloudAccount String?
+  apiEndpoint  String?
+  metadata     Json?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  provider                InfraProvider            @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  applicationEnvironments ApplicationEnvironment[]
+
+  @@index([providerId])
+  @@map("infra_target")
 }
 
 model Api {
@@ -459,26 +513,4 @@ model ApiExposure {
 
   @@index([apiId])
   @@map("api_exposure")
-}
-
-model SustainabilityTeamMember {
-  id        String  @id @default(cuid())
-  username  String
-  name      String
-  phone     String?
-  acronymId String
-  acronym   Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
-
-  @@map("sustainability_team_member")
-}
-
-model ProjectTeamMember {
-  id        String  @id @default(cuid())
-  username  String
-  name      String
-  phone     String?
-  acronymId String
-  acronym   Acronym @relation(fields: [acronymId], references: [id], onDelete: Cascade)
-
-  @@map("project_team_member")
 }

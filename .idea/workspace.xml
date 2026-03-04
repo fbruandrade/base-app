@@ -5,27 +5,150 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8dd96e81-461d-4ebe-8a62-49d7d180a451" name="Changes" comment="Add dashboard, admin, and acronym management features">
+      <change afterPath="$PROJECT_DIR$/.agents/skills/better-auth-best-practices/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/create-auth-skill/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/find-skills/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/async-patterns.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/bundling.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/data-patterns.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/debug-tricks.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/directives.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/error-handling.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/file-conventions.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/font.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/functions.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/hydration-error.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/image.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/metadata.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/parallel-routes.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/route-handlers.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/rsc-boundaries.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/runtime-selection.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/scripts.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/self-hosting.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/next-best-practices/suspense-boundaries.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/organization-best-practices/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/prisma-orm-v7-skills/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/AGENTS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/advanced-init-once.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/advanced-use-latest.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/async-api-routes.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/async-defer-await.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/async-dependencies.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/async-parallel.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/async-suspense-boundaries.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/bundle-barrel-imports.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/bundle-conditional.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/bundle-defer-third-party.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/bundle-preload.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/client-event-listeners.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/client-localstorage-schema.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/client-passive-event-listeners.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/client-swr-dedup.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-batch-dom-css.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-cache-function-results.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-cache-property-access.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-cache-storage.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-combine-iterations.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-early-exit.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-hoist-regexp.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-index-maps.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-length-check-first.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-min-max-loop.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-set-map-lookups.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/js-tosorted-immutable.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-activity.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-conditional-render.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-content-visibility.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-svg-precision.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-defer-reads.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-dependencies.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-derived-state.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-functional-setstate.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-memo.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-transitions.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-after-nonblocking.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-auth-actions.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-cache-lru.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-cache-react.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-dedup-props.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.agents/skills/vercel-react-best-practices/rules/server-serialization.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/better-auth-best-practices" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/create-auth-skill" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/find-skills" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/next-best-practices" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/organization-best-practices" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/prisma-orm-v7-skills" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.junie/skills/vercel-react-best-practices" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/_components/acronym-dialog.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/_components/acronym-filter.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/_components/acronym-table.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/_components/acronym-types.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/acronym/loading.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/infra/_actions/infra-provider-actions.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/infra/_actions/infra-target-actions.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/infra/_components/infra-provider-manager.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/infra/_components/infra-target-manager.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/infra/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/admin/infra/providers/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/apis/loading.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/applications/[id]/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/applications/_components/application-project-switcher.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/applications/loading.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/projects/_components/multi-select-acronyms.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(protected)/projects/loading.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/skeleton.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/prisma/migrations/20260219200514_remodel_protected_area/migration.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/prisma/migrations/20260223001317_add_infra_provider_and_target/migration.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/prompt.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/(protected)/_actions/authz-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_actions/authz-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/_components/sidebar-footer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_components/sidebar-footer.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/(protected)/_components/sidebar-nav.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/_components/sidebar-nav.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-detail-view.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/[code]/_components/acronym-detail-view.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_actions/membership-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/membership-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_actions/team-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/team-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/_components/recent-users.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/_components/recent-users.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/permissions/_actions/rbac-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/_actions/rbac-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/permissions/_components/rbac-manager.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/permissions/_components/rbac-manager.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected)/admin/users/_components/user-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/admin/users/_components/user-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/[code]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/[code]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_actions/acronym-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_actions/acronym-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/_components/acronym-manager.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/_components/acronym-manager.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/acronym/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/acronym/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/apis/_actions/api-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/apis/_actions/api-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/apis/_components/api-catalog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/apis/_components/api-catalog.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/apis/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/apis/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/[id]/edit/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/applications/[id]/edit/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/_actions/application-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/applications/_actions/application-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/_components/application-catalog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/applications/_components/application-catalog.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/applications/_components/application-form.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/applications/_components/application-form.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/_actions/dashboard-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/_actions/dashboard-actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/data-model.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/data-model.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/authz.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/authz.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/_components/draggable-dashboard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/_components/draggable-dashboard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/dashboard/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/projects/[id]/edit/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/projects/[id]/edit/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/projects/[id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/projects/[id]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/projects/_actions/project-actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/projects/_actions/project-actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/projects/_components/project-detail-view.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/projects/_components/project-detail-view.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/projects/_components/project-form.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/projects/_components/project-form.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(protected)/projects/_components/project-manager.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected)/projects/_components/project-manager.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/prisma.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/prisma.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/migrations/20260126224850_backfill_acronym_role/migration.sql" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/migrations/20260126224850_backfill_acronym_role/migration.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/prisma/seed.ts" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/seed.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/manual-rbac-check.ts" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/manual-rbac-check.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/seed-catalog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/seed-catalog.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,13 +162,13 @@
   </component>
   <component name="CopilotUserSelectedModel">
     <selectedModels>
+      <entry key="edit-panel" value="GPT-5 mini" />
       <entry key="chat-panel" value="GPT-5 mini" />
       <entry key="agent-panel" value="GPT-5 mini" />
-      <entry key="edit-panel" value="GPT-5 mini" />
     </selectedModels>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="154" />
+    <option name="cachedIndexableFilesCount" value="343" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -204,7 +327,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.30387.83" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.31033.133" />
       </set>
     </attachedChunks>
   </component>
@@ -233,6 +356,18 @@
       <workItem from="1770390685730" duration="3094000" />
       <workItem from="1770644431404" duration="3607000" />
       <workItem from="1770811644799" duration="411000" />
+      <workItem from="1770858500519" duration="598000" />
+      <workItem from="1770952432978" duration="589000" />
+      <workItem from="1771193504278" duration="599000" />
+      <workItem from="1771364225360" duration="34000" />
+      <workItem from="1771364273277" duration="178000" />
+      <workItem from="1771364462718" duration="8932000" />
+      <workItem from="1771422335465" duration="4747000" />
+      <workItem from="1771509012646" duration="8616000" />
+      <workItem from="1771721057240" duration="862000" />
+      <workItem from="1771794695392" duration="8893000" />
+      <workItem from="1772335617823" duration="659000" />
+      <workItem from="1772340136998" duration="3912000" />
     </task>
     <task id="LOCAL-00001" summary="Add dashboard, admin, and acronym management features">
       <option name="closed" value="true" />

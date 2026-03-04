@@ -25,12 +25,6 @@ import { useRouter } from "next/navigation"
 import { AcronymTeamsManager } from "./acronym-teams-manager"
 import { useAuthz } from "@/hooks/use-authz"
 
-interface TeamMember {
-  username: string
-  name: string
-  phone?: string | null
-}
-
 interface Acronym {
   id: string
   code: string
@@ -48,8 +42,6 @@ interface Acronym {
   platform: string | null
   family: string | null
   functionalities: string | null
-  sustainabilityTeam: TeamMember[]
-  projectTeam: TeamMember[]
 }
 
 type RoleOption = { key: string; label: string }
@@ -85,8 +77,6 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
     platform: initialAcronym.platform || "",
     family: initialAcronym.family || "",
     functionalities: initialAcronym.functionalities || "",
-    sustainabilityTeam: initialAcronym.sustainabilityTeam.map(m => ({ username: m.username, name: m.name, phone: m.phone || undefined })),
-    projectTeam: initialAcronym.projectTeam.map(m => ({ username: m.username, name: m.name, phone: m.phone || undefined })),
   })
 
   useEffect(() => {
@@ -168,8 +158,6 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
         platform: acronym.platform || "",
         family: acronym.family || "",
         functionalities: acronym.functionalities || "",
-        sustainabilityTeam: acronym.sustainabilityTeam.map(m => ({ username: m.username, name: m.name, phone: m.phone || undefined })),
-        projectTeam: acronym.projectTeam.map(m => ({ username: m.username, name: m.name, phone: m.phone || undefined })),
       })
     }
     setIsEditing(!isEditing)
@@ -196,43 +184,6 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
     } finally {
       setIsLoading(false)
     }
-  }
-
-  const formatPhone = (value: string) => {
-    const numbers = value.replace(/\D/g, "")
-    if (numbers.length <= 11) {
-      if (numbers.length <= 2) return numbers
-      if (numbers.length <= 6) return `(${numbers.slice(0, 2)}) ${numbers.slice(2)}`
-      if (numbers.length <= 10) return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 6)}-${numbers.slice(6)}`
-      return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 7)}-${numbers.slice(7, 11)}`
-    }
-    return value.slice(0, 15)
-  }
-
-  const addTeamMember = (team: 'sustainabilityTeam' | 'projectTeam') => {
-    setFormData(prev => ({
-      ...prev,
-      [team]: [...(prev[team] || []), { username: "", name: "", phone: "" }]
-    }))
-  }
-
-  const updateTeamMember = (team: 'sustainabilityTeam' | 'projectTeam', index: number, field: string, value: string) => {
-    setFormData(prev => {
-      const newTeam = [...(prev[team] || [])]
-      let finalValue = value
-      if (field === 'phone') {
-        finalValue = formatPhone(value)
-      }
-      newTeam[index] = { ...newTeam[index], [field]: finalValue }
-      return { ...prev, [team]: newTeam }
-    })
-  }
-
-  const removeTeamMember = (team: 'sustainabilityTeam' | 'projectTeam', index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      [team]: (prev[team] || []).filter((_, i) => i !== index)
-    }))
   }
 
   return (
@@ -633,143 +584,6 @@ export function AcronymDetailView({ acronym: initialAcronym, isAdmin, isMember }
 
                       <AcronymTeamsManager acronymId={acronym.id} />
 
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b pb-2">
-                          <h4 className="text-sm font-semibold">Equipe de Sustentação</h4>
-                          {isEditing && (
-                            <Button type="button" variant="outline" size="sm" onClick={() => addTeamMember('sustainabilityTeam')}>
-                              Adicionar Membro
-                            </Button>
-                          )}
-                        </div>
-                        {isEditing ? (
-                          <div className="space-y-3">
-                            {formData.sustainabilityTeam?.map((member, index) => (
-                              <div key={index} className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end border p-3 rounded-lg bg-muted/30">
-                                <div className="grid gap-1">
-                                  <Label className="text-[10px] uppercase">Usuário</Label>
-                                  <Input
-                                    value={member.username}
-                                    onChange={(e) => updateTeamMember('sustainabilityTeam', index, 'username', e.target.value)}
-                                    placeholder="F123456"
-                                    className="h-8"
-                                  />
-                                </div>
-                                <div className="grid gap-1">
-                                  <Label className="text-[10px] uppercase">Nome</Label>
-                                  <Input
-                                    value={member.name}
-                                    onChange={(e) => updateTeamMember('sustainabilityTeam', index, 'name', e.target.value)}
-                                    placeholder="Nome completo"
-                                    className="h-8"
-                                  />
-                                </div>
-                                <div className="grid gap-1">
-                                  <Label className="text-[10px] uppercase">Telefone</Label>
-                                  <Input
-                                    value={member.phone || ""}
-                                    onChange={(e) => updateTeamMember('sustainabilityTeam', index, 'phone', e.target.value)}
-                                    placeholder="(11) ..."
-                                    className="h-8"
-                                  />
-                                </div>
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
-                                  onClick={() => removeTeamMember('sustainabilityTeam', index)}
-                                  className="h-8 w-8 text-destructive"
-                                >
-                                  <Trash2 size={14} />
-                                </Button>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          acronym.sustainabilityTeam.length > 0 ? (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                              {acronym.sustainabilityTeam.map((member, index) => (
-                                <div key={index} className="flex flex-col p-3 border rounded-lg bg-muted/10 space-y-1">
-                                  <span className="text-xs font-bold text-primary">{member.username}</span>
-                                  <span className="text-sm font-medium">{member.name}</span>
-                                  <span className="text-xs text-muted-foreground">{member.phone || "Sem telefone"}</span>
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <p className="text-sm text-muted-foreground italic">Nenhum membro registrado.</p>
-                          )
-                        )}
-                      </div>
-
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b pb-2">
-                          <h4 className="text-sm font-semibold">Equipe de Projeto</h4>
-                          {isEditing && (
-                            <Button type="button" variant="outline" size="sm" onClick={() => addTeamMember('projectTeam')}>
-                              Adicionar Membro
-                            </Button>
-                          )}
-                        </div>
-                        {isEditing ? (
-                          <div className="space-y-3">
-                            {formData.projectTeam?.map((member, index) => (
-                              <div key={index} className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end border p-3 rounded-lg bg-muted/30">
-                                <div className="grid gap-1">
-                                  <Label className="text-[10px] uppercase">Usuário</Label>
-                                  <Input
-                                    value={member.username}
-                                    onChange={(e) => updateTeamMember('projectTeam', index, 'username', e.target.value)}
-                                    placeholder="F123456"
-                                    className="h-8"
-                                  />
-                                </div>
-                                <div className="grid gap-1">
-                                  <Label className="text-[10px] uppercase">Nome</Label>
-                                  <Input
-                                    value={member.name}
-                                    onChange={(e) => updateTeamMember('projectTeam', index, 'name', e.target.value)}
-                                    placeholder="Nome completo"
-                                    className="h-8"
-                                  />
-                                </div>
-                                <div className="grid gap-1">
-                                  <Label className="text-[10px] uppercase">Telefone</Label>
-                                  <Input
-                                    value={member.phone || ""}
-                                    onChange={(e) => updateTeamMember('projectTeam', index, 'phone', e.target.value)}
-                                    placeholder="(11) ..."
-                                    className="h-8"
-                                  />
-                                </div>
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
-                                  onClick={() => removeTeamMember('projectTeam', index)}
-                                  className="h-8 w-8 text-destructive"
-                                >
-                                  <Trash2 size={14} />
-                                </Button>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          acronym.projectTeam.length > 0 ? (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                              {acronym.projectTeam.map((member, index) => (
-                                <div key={index} className="flex flex-col p-3 border rounded-lg bg-muted/10 space-y-1">
-                                  <span className="text-xs font-bold text-primary">{member.username}</span>
-                                  <span className="text-sm font-medium">{member.name}</span>
-                                  <span className="text-xs text-muted-foreground">{member.phone || "Sem telefone"}</span>
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <p className="text-sm text-muted-foreground italic">Nenhum membro registrado.</p>
-                          )
-                        )}
-                      </div>
                     </TabsContent>
                   </CardContent>
                 </Tabs>

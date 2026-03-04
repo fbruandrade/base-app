@@ -88,11 +88,17 @@ function getVisibilityLabel(value: string) {
   return VISIBILITY_OPTIONS.find((opt) => opt.value === value)?.label ?? value
 }
 
-export function ApiCatalog() {
-  const [loading, setLoading] = useState(true)
+export function ApiCatalog({
+  initialApis = [],
+  initialAcronyms = [],
+}: {
+  initialApis?: ApiItem[]
+  initialAcronyms?: AcronymOption[]
+} = {}) {
+  const [loading, setLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [apis, setApis] = useState<ApiItem[]>([])
-  const [acronyms, setAcronyms] = useState<AcronymOption[]>([])
+  const [apis, setApis] = useState<ApiItem[]>(initialApis)
+  const [acronyms, setAcronyms] = useState<AcronymOption[]>(initialAcronyms)
   const [filterApplications, setFilterApplications] = useState<ApplicationOption[]>([])
   const [formApplications, setFormApplications] = useState<ApplicationOption[]>([])
 
@@ -166,8 +172,10 @@ export function ApiCatalog() {
   )
 
   useEffect(() => {
-    loadAcronyms()
-  }, [loadAcronyms])
+    if (initialAcronyms.length === 0) {
+      loadAcronyms()
+    }
+  }, [loadAcronyms, initialAcronyms.length])
 
   useEffect(() => {
     loadApplicationsForFilter(selectedAcronymId)
@@ -177,12 +185,19 @@ export function ApiCatalog() {
     loadApplicationsForForm(newApi.acronymId)
   }, [newApi.acronymId, loadApplicationsForForm])
 
+  const isInitialMount = React.useRef(true)
+
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false
+      if (initialApis.length > 0) return
+    }
+
     const handle = setTimeout(() => {
       loadApis(activeFilters)
     }, 300)
     return () => clearTimeout(handle)
-  }, [activeFilters, loadApis])
+  }, [activeFilters, loadApis, initialApis.length])
 
   useEffect(() => {
     setCurrentPage(1)
@@ -396,7 +411,7 @@ export function ApiCatalog() {
                           </div>
                         </TableCell>
                         <TableCell className="font-semibold text-primary">
-                          {api.application?.project?.acronym?.code || "-"}
+                          {api.application?.acronym?.code || "-"}
                         </TableCell>
                         <TableCell>{api.application?.name || "-"}</TableCell>
                         <TableCell>

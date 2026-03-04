@@ -72,7 +72,7 @@ export async function getMyAcronyms(): Promise<MyAcronym[]> {
     },
     orderBy: {
       acronym: { code: "asc" },
-    },
+    } as any,
   });
 
   const result = memberships.map((m) => ({

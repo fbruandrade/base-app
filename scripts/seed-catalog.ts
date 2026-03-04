@@ -90,18 +90,20 @@ async function main() {
 
     for (let p = 0; p < projectCount; p += 1) {
       const projectIndex = p + 1;
-      const projectSlug = slugify(`projeto-${projectIndex}`);
+      const projectSlug = slugify(`projeto-${projectIndex}-${code}`);
       const projectName = `Projeto ${projectIndex} ${code}`;
 
       const project = await prisma.project.create({
         data: {
-          acronymId: acronym.id,
           name: projectName,
           slug: projectSlug,
           description: `Projeto ${projectIndex} da ${code}`,
           visibility: randomVisibility(),
           repoUrl: `https://git.example.com/${code.toLowerCase()}/${projectSlug}`,
           repoProvider: pick(REPO_PROVIDERS),
+          acronyms: {
+            connect: { id: acronym.id }
+          }
         },
         select: { id: true, slug: true, name: true },
       });
@@ -121,7 +123,7 @@ async function main() {
 
     for (let a = 0; a < appCount; a += 1) {
       const appIndex = a + 1;
-      const appSlug = slugify(`app-${String(appIndex).padStart(3, "0")}`);
+      const appSlug = slugify(`${code.toLowerCase()}-app-${String(appIndex).padStart(3, "0")}`);
       const appName = `Aplicacao ${String(appIndex).padStart(3, "0")} ${code}`;
       const projectId = projectAssignments[a];
       const apiCount = randomInt(1, 3);
@@ -177,7 +179,8 @@ async function main() {
 
       await prisma.application.create({
         data: {
-          projectId,
+          acronymId: acronym.id,
+          projects: { connect: { id: projectId } },
           name: appName,
           slug: appSlug,
           description: `Aplicacao ${appIndex} da ${code}`,

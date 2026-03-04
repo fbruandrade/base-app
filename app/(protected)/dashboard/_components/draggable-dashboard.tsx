@@ -23,7 +23,6 @@ import { CSS } from "@dnd-kit/utilities"
 import { 
   Layers, 
   Box, 
-  BrainCircuit, 
   Tag,
   GripVertical,
   Edit2,
@@ -32,7 +31,8 @@ import {
   EyeOff,
   Maximize2,
   Minimize2,
-  UserCheck
+  UserCheck,
+  FolderOpen
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
@@ -117,22 +117,23 @@ function SortableItem({
   )
 }
 
-export function DraggableDashboard({ stats, userAcronyms, initialConfig }: { 
+export function DraggableDashboard({ stats, counts, userAcronyms, initialConfig }: { 
   stats: { total: number, active: number },
+  counts: { projects: number, applications: number, apisActive: number },
   userAcronyms: any[],
   initialConfig?: any
 }) {
   const [isEditing, setIsEditing] = useState(false)
   
   const defaultItems: DashboardItem[] = useMemo(() => [
-    { id: 'stat-apis', type: 'stat', visible: true, size: 'normal', content: { label: 'APIS ATIVAS', value: '124', trend: '+12 esta semana', trendPositive: true, icon: <Layers size={16} /> } },
-    { id: 'stat-apps', type: 'stat', visible: true, size: 'normal', content: { label: 'APLICAÇÕES', value: '48', status: 'Todas operacionais', statusType: 'success', icon: <Box size={16} /> } },
-    { id: 'stat-ia', type: 'stat', visible: true, size: 'normal', content: { label: 'MODELOS IA', value: '12', status: '1 Retreinamento pendente', statusType: 'warning', icon: <BrainCircuit size={16} /> } },
+    { id: 'stat-apis', type: 'stat', visible: true, size: 'normal', content: { label: 'APIS ATIVAS', value: (counts?.apisActive ?? 0).toString(), trend: undefined, trendPositive: true, icon: <Layers size={16} /> } },
+    { id: 'stat-apps', type: 'stat', visible: true, size: 'normal', content: { label: 'APLICAÇÕES', value: (counts?.applications ?? 0).toString(), status: undefined, statusType: 'success', icon: <Box size={16} /> } },
+    { id: 'stat-projects', type: 'stat', visible: true, size: 'normal', content: { label: 'PROJETOS', value: (counts?.projects ?? 0).toString(), icon: <FolderOpen size={16} /> } },
     { id: 'stat-siglas', type: 'stat', visible: true, size: 'normal', content: { label: 'SIGLAS CADASTRADAS', value: stats.total.toString(), trend: `${stats.active} ativas`, trendPositive: true, icon: <Tag size={16} /> } },
     { id: 'res-user-acronyms', type: 'resource', visible: true, size: 'normal', content: { type: 'user-acronyms' } },
     { id: 'res-api', type: 'resource', visible: true, size: 'normal', content: { title: 'Catálogo de APIs', description: 'Gerencie endpoints, descubra serviços internos e monitore o consumo de APIs do ecossistema Safra.', tag: 'Estável', tagType: 'success', buttonText: 'Acessar Catálogo', primary: true, icon: <Layers size={24} /> } },
-    { id: 'res-apps', type: 'resource', visible: true, size: 'normal', content: { title: 'Minhas Aplicações', description: 'Monitore deployments, visualize logs em tempo real e gerencie o ciclo de vida das suas aplicações.', tag: '48 Ativas', tagType: 'info', buttonText: 'Gerenciar Apps', primary: false, icon: <Box size={24} /> } },
-  ], [stats.active, stats.total])
+    { id: 'res-apps', type: 'resource', visible: true, size: 'normal', content: { title: 'Minhas Aplicações', description: 'Monitore deployments, visualize logs em tempo real e gerencie o ciclo de vida das suas aplicações.', tag: undefined, tagType: 'info', buttonText: 'Gerenciar Apps', primary: false, icon: <Box size={24} /> } },
+  ], [stats.active, stats.total, counts?.apisActive, counts?.applications, counts?.projects])
 
   function buildItemsFromConfig(config: any): DashboardItem[] {
     if (!config || !Array.isArray(config)) return defaultItems
@@ -169,19 +170,47 @@ export function DraggableDashboard({ stats, userAcronyms, initialConfig }: {
   })
 
   const renderedItems = useMemo(() => {
-    return items.map((item) =>
-      item.id === "stat-siglas"
-        ? {
-            ...item,
-            content: {
-              ...item.content,
-              value: stats.total.toString(),
-              trend: `${stats.active} ativas`,
-            },
-          }
-        : item
-    )
-  }, [items, stats.active, stats.total])
+    return items.map((item) => {
+      if (item.id === "stat-siglas") {
+        return {
+          ...item,
+          content: {
+            ...item.content,
+            value: stats.total.toString(),
+            trend: `${stats.active} ativas`,
+          },
+        }
+      }
+      if (item.id === "stat-apis") {
+        return {
+          ...item,
+          content: {
+            ...item.content,
+            value: (counts?.apisActive ?? 0).toString(),
+          },
+        }
+      }
+      if (item.id === "stat-apps") {
+        return {
+          ...item,
+          content: {
+            ...item.content,
+            value: (counts?.applications ?? 0).toString(),
+          },
+        }
+      }
+      if (item.id === "stat-projects") {
+        return {
+          ...item,
+          content: {
+            ...item.content,
+            value: (counts?.projects ?? 0).toString(),
+          },
+        }
+      }
+      return item
+    })
+  }, [items, stats.active, stats.total, counts?.apisActive, counts?.applications, counts?.projects])
 
   const sensors = useSensors(
     useSensor(PointerSensor, {

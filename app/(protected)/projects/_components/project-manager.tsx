@@ -45,13 +45,14 @@ interface Project {
   slug: string
   description: string | null
   visibility: Visibility
-  acronymId: string
+  status: string | null
   repoUrl: string | null
   repoProvider: string | null
-  acronym: {
+  acronyms: {
+    id: string
     code: string
     name: string
-  }
+  }[]
   _count?: {
     members: number
     applications: number
@@ -69,6 +70,11 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
   
   const [projects, setProjects] = useState<Project[]>(initialProjects)
   const [searchTerm, setSearchTerm] = useState("")
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   // Pagination states
   const [currentPage, setCurrentPage] = useState(1)
@@ -77,7 +83,7 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
   const filteredProjects = projects.filter(p => 
     p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     p.slug.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    p.acronym.code.toLowerCase().includes(searchTerm.toLowerCase())
+    p.acronyms.some(a => a.code.toLowerCase().includes(searchTerm.toLowerCase()))
   )
 
   // Pagination logic
@@ -149,7 +155,8 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
               <TableHeader>
                 <TableRow>
                   <TableHead>Projeto</TableHead>
-                  <TableHead>Sigla</TableHead>
+                  <TableHead>Siglas</TableHead>
+                  <TableHead>Status</TableHead>
                   <TableHead>Visibilidade</TableHead>
                   <TableHead>Aplicações</TableHead>
                   <TableHead className="text-right">Ações</TableHead>
@@ -172,7 +179,32 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{project.acronym.code}</Badge>
+                        <div className="flex flex-wrap gap-1">
+                          {project.acronyms.map((acronym) => (
+                            <Badge key={acronym.id} variant="outline">{acronym.code}</Badge>
+                          ))}
+                          {project.acronyms.length === 0 && (
+                            <span className="text-xs text-muted-foreground">Nenhuma</span>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge 
+                          variant={
+                            project.status === "Ativo" ? "default" : 
+                            project.status === "Inativo" ? "destructive" : 
+                            "secondary"
+                          }
+                          className={cn(
+                            "text-[10px]",
+                            project.status === "Ativo" && "bg-emerald-500 hover:bg-emerald-600",
+                            project.status === "Em Implantação" && "bg-blue-500 hover:bg-blue-600 text-white",
+                            project.status === "Suspenso" && "bg-amber-500 hover:bg-amber-600 text-white",
+                            project.status === "Descontinuado" && "bg-slate-500 hover:bg-slate-600 text-white"
+                          )}
+                        >
+                          {project.status || 'Ativo'}
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         <Badge variant={project.visibility === 'PRIVATE' ? 'destructive' : 'secondary'}>
@@ -191,7 +223,7 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
                                 size="icon"
                                 asChild
                               >
-                                <Link href={`/projects/${project.id}/edit`}>
+                                <Link href={`/projects/${project.slug}/edit`}>
                                   <Pencil className="h-4 w-4" />
                                 </Link>
                               </Button>
@@ -205,7 +237,7 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
                             </>
                           )}
                           <Button variant="ghost" size="icon" asChild title="Ver detalhes">
-                             <Link href={`/projects/${project.id}`}>
+                             <Link href={`/projects/${project.slug}`}>
                                 <ExternalLink className="h-4 w-4" />
                              </Link>
                           </Button>
@@ -222,23 +254,27 @@ export function ProjectManager({ initialProjects }: ProjectManagerProps) {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t">
               <div className="flex items-center gap-2 text-sm text-muted-foreground order-2 sm:order-1">
                 <span>Mostrar</span>
-                <Select
-                  value={pageSize.toString()}
-                  onValueChange={(value) => {
-                    setPageSize(value === 'all' ? 'all' : parseInt(value))
-                  }}
-                >
-                  <SelectTrigger className="w-[100px] h-8">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10</SelectItem>
-                    <SelectItem value="20">20</SelectItem>
-                    <SelectItem value="50">50</SelectItem>
-                    <SelectItem value="100">100</SelectItem>
-                    <SelectItem value="all">Todos</SelectItem>
-                  </SelectContent>
-                </Select>
+                {mounted ? (
+                  <Select
+                    value={pageSize.toString()}
+                    onValueChange={(value) => {
+                      setPageSize(value === 'all' ? 'all' : parseInt(value))
+                    }}
+                  >
+                    <SelectTrigger className="w-[100px] h-8">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="10">10</SelectItem>
+                      <SelectItem value="20">20</SelectItem>
+                      <SelectItem value="50">50</SelectItem>
+                      <SelectItem value="100">100</SelectItem>
+                      <SelectItem value="all">Todos</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <div className="w-[100px] h-8 border rounded-md" />
+                )}
                 <span>registros por página</span>
               </div>
 

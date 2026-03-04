@@ -27,7 +27,7 @@ const existing = globalThis.prisma;
 const shouldRecreate =
   !!existing &&
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ((existing as any).authzMeta === undefined || (existing as any).application?.fields?.acronymId === undefined);
+  ((existing as any).authzMeta === undefined || (existing as any).application?.fields?.acronymId === undefined || (existing as any).infraProvider === undefined);
 
 export const prisma = !existing || shouldRecreate ? prismaClientSingleton() : existing;
 

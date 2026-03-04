@@ -67,12 +67,7 @@ export function SidebarFooter({ initialSession }: { initialSession?: any }) {
   const [mounted, setMounted] = React.useState(false);
   const { theme, setTheme } = useTheme();
   const { isAdminMode, toggleAdminMode } = useAdminMode();
-  // @ts-expect-error - Tipagem do authClient não está totalmente alinhada com o retorno do hook no app.
-  const { data: session, isPending } = authClient.useSession({
-    fetchOptions: {
-      initialData: initialSession
-    }
-  });
+  const { data: session, isPending } = authClient.useSession();
 
   React.useEffect(() => {
     setMounted(true);

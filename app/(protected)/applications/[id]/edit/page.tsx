@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import { getApplicationById } from "../../_actions/application-actions"
+import { getApplicationByKey } from "../../_actions/application-actions"
 import { ApplicationForm } from "../../_components/application-form"
 
 export default async function EditApplicationPage({
@@ -8,7 +8,7 @@ export default async function EditApplicationPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const application = await getApplicationById(id)
+  const application = await getApplicationByKey(id)
 
   if (!application) {
     notFound()
@@ -17,8 +17,8 @@ export default async function EditApplicationPage({
   // Preparar dados para o formulário
   const initialData = {
     id: application.id,
-    acronymId: application.project?.acronymId || "",
-    projectId: application.projectId || "",
+    acronymId: application.acronymId || "",
+    projectId: application.projects?.[0]?.id || "",
     name: application.name,
     slug: application.slug,
     description: application.description || "",
